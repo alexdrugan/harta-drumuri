@@ -889,10 +889,10 @@ const dnMid=[];dnLines.forEach(([r,c])=>{if(r==='?'||c.length<4)return;dnMid.pus
 const djMid=[];DET.dj.forEach(([r,a])=>{if(!/^DJ/.test(r)||a.length<8)return;const c=dec(a);djMid.push([r.replace(/^DJ/,'DJ '),c[Math.floor(c.length/2)],c.length])});djMid.sort((a,b)=>b[2]-a[2]);
 function places(){dynL.clearLayers();const z=map.getZoom(),b=map.getBounds().pad(.05),occ=[],n0=performance.now();
  const fits=(p,w,h)=>{const r=[p.x-w/2-3,p.y-h/2-2,p.x+w/2+3,p.y+h/2+2];if(occ.some(o=>r[0]<o[2]&&r[2]>o[0]&&r[1]<o[3]&&r[3]>o[1]))return false;occ.push(r);return true};
- const put=(lat,lon,html,cls,w,h,dy=0)=>{const p=map.latLngToContainerPoint([lat,lon]);p.y+=dy;if(!fits(p,w,h))return false;L.marker([lat,lon],{pane:'lbl',icon:L.divIcon({className:'',html:`<span class="${cls}"${dy?` style="transform:translate(-50%,calc(-50% + ${dy}px))"`:''}>${html}</span>`,iconSize:[0,0]}),interactive:false,keyboard:false}).addTo(dynL);return true};
+ const put=(lat,lon,html,cls,w,h,dy=0,dx=0)=>{const p=map.latLngToContainerPoint([lat,lon]);p.y+=dy;p.x+=dx;if(!fits(p,w,h))return false;L.marker([lat,lon],{pane:'lbl',icon:L.divIcon({className:'',html:`<span class="${cls}"${dy||dx?` style="transform:translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px))"`:''}>${html}</span>`,iconSize:[0,0]}),interactive:false,keyboard:false}).addTo(dynL);return true};
  labels.forEach(([m])=>{if(map.hasLayer(m)&&/shield/.test(m.options.icon.options.html)){const p=map.latLngToContainerPoint(m.getLatLng());occ.push([p.x-22,p.y-11,p.x+22,p.y+11])}});
  let cnt=0;const lim=z<8?60:z<10?220:420;
- const town=(n,x,y,tier)=>{const fs=[0,14,13,12,11.5,11][tier];for(const dy of tier<=2?[0,-15,15]:[0])if(put(y,x,esc(n),'tl dot p'+tier,n.length*fs*.58+10,fs+4,dy)){cnt++;break}};
+ const town=(n,x,y,tier)=>{const fs=[0,14,13,12,11.5,11][tier];const w=n.length*fs*.58+10,h=fs+4;for(const [dx,dy] of tier<=2?[[0,0],[0,-24],[0,24],[w/2+6,0],[-w/2-6,0],[0,-36],[0,36]]:[[0,0]]){const sh=dx||dy;if(put(y,x,esc(n),'tl p'+tier+(sh?'':' dot'),w,h,dy,dx)){if(sh)L.circleMarker([y,x],{pane:'lbl',radius:3,color:C.bg,weight:1,fillColor:C.ink,fillOpacity:1,interactive:false}).addTo(dynL);cnt++;break}}};
  const vill=[];
  for(const [n,x,y,t,pop] of PL){if(cnt>=lim)break;
   const tier=t===0?(pop>250000?1:pop>90000?2:3):t===1?4:5;
