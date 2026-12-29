@@ -957,7 +957,7 @@ document.getElementById('q').addEventListener('input',render);
 function render(){
  const per=+document.getElementById('per').value,q=document.getElementById('q').value.trim().toLowerCase();
  const L2=NEWS.filter(n=>(!sel||n.r.includes(sel))&&on.has(n.c)&&dayN(n.d)<=per&&(!q||n.t.toLowerCase().includes(q)));
- let last='',h=`<div class="count">${L2.length} știri${sel?' despre '+esc(sel):''}${per<99999?`, ultimele ${per} zile`:''}</div>`;
+ let last='',h=`<div class="count">${L2.length===1?'1 știre':L2.length+(L2.length%100>=20||L2.length%100===0&&L2.length?' de':'')+' știri'}${sel?' despre '+esc(rlab(sel))+(isMd(sel)?' (R. Moldova)':''):''}${per<99999?`, ultimele ${per} zile`:''}</div>`;
  for(const n of L2){if(n.d!==last){h+=`<div class="day">${esc(fd(n.d))}</div>`;last=n.d}
   h+=`<div class="it"><a href="${esc(n.u)}" target="_blank" rel="noopener">${esc(n.t)}</a><div class="meta">${n.r.map(x=>`<span class="rd${isDex(x)?' dex':''}">${esc(rlab(x))}${isMd(x)?' <small class="cc">MD</small>':''}</span>`).join('')}<span class="tag t-${n.c}">${esc(CAT[n.c]||n.c)}</span><span>${esc(n.s)}</span></div></div>`}
  if(!L2.length)h+='<p style="color:var(--mute)">Nicio știre pentru filtrele alese. Încearcă o perioadă mai lungă.</p>';
