@@ -708,6 +708,9 @@ aside{border-left:1px solid var(--line);display:flex;flex-direction:column;heigh
 .rbtn{font:inherit;font-weight:800;font-size:13px;color:#fff;background:var(--sign);border:2px solid transparent;border-radius:4px;padding:3px 7px;min-height:32px;min-width:40px;cursor:pointer}
 .rbtn.dex{background:#c1121f}
 .rbtn.dn{background:#c8102e}
+.grp{flex-basis:100%;font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin:4px 0 -2px}
+.cc{display:inline-block;margin-left:4px;padding:0 3px;border-radius:3px;font-size:10px;font-weight:800;background:#fff;color:#0046ae;vertical-align:1px;line-height:1.35}
+.rd .cc{background:#0046ae;color:#fff}
 .rbtn[aria-pressed=true]{border-color:var(--ink);outline:2px solid var(--bg);outline-offset:-4px}
 :focus-visible{outline:3px solid var(--work);outline-offset:2px}
 #list{overflow-y:auto;flex:1;padding:0 14px 16px}
@@ -794,7 +797,7 @@ const MON=['ian','feb','mar','apr','mai','iun','iul','aug','sep','oct','nov','de
 const fd=d=>{const [y,m,dd]=d.split('-');return +dd+' '+MON[m-1]+' '+y};
 const isDex=r=>/^DEx/.test(r);
 const ref=new Date(META.updated+'T12:00:00');const dayN=d=>Math.round((ref-new Date(d+'T12:00:00'))/864e5);
-const isMd=r=>/MD$|^[MR]\d/.test(r);const rsort=(a,b)=>(isMd(a)-isMd(b))||(isDex(a)-isDex(b))||parseInt(a.replace(/\D/g,''))-parseInt(b.replace(/\D/g,''))||a.localeCompare(b);
+const isMd=r=>/MD$|^[MR]\d/.test(r);const rlab=r=>r.replace(/ MD$/,'');const rsort=(a,b)=>(isMd(a)-isMd(b))||(isDex(a)-isDex(b))||parseInt(a.replace(/\D/g,''))-parseInt(b.replace(/\D/g,''))||a.localeCompare(b);
 
 // KPIs
 const k=META.km;
@@ -938,7 +941,8 @@ document.getElementById('leg').addEventListener('change',e=>{const bk=e.target.d
 // road buttons
 const roads=Object.keys(byRoad).concat(NEWS.flatMap(n=>n.r)).filter((v,i,a)=>a.indexOf(v)===i).sort(rsort);
 const rb=document.getElementById('rbtns');
-rb.innerHTML=`<button class="chip" data-r="" aria-pressed="true">Toate</button>`+roads.map(r=>`<button class="rbtn${isDex(r)?' dex':/^[MR]\d/.test(r)?' dn':''}" data-r="${esc(r)}" aria-pressed="false">${esc(r)}</button>`).join('');
+const rbt=r=>`<button class="rbtn${isDex(r)?' dex':/^[MR]\d/.test(r)?' dn':''}" data-r="${esc(r)}" aria-pressed="false"${isMd(r)?` aria-label="${esc(rlab(r))} (Republica Moldova)"`:''}>${esc(rlab(r))}${isMd(r)?'<small class="cc">MD</small>':''}</button>`;
+rb.innerHTML=`<button class="chip" data-r="" aria-pressed="true">Toate</button><span class="grp">România</span>`+roads.filter(r=>!isMd(r)).map(rbt).join('')+(roads.some(isMd)?`<span class="grp">Republica Moldova</span>`+roads.filter(isMd).map(rbt).join(''):'');
 rb.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.r,true)});
 function pick(r,zoom){sel=r;rb.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===r));restyle();render();
  if(zoom&&r&&byRoad[r]){const b=L.latLngBounds(byRoad[r].flatMap(i=>ll(SEG[i].p)));map.flyToBounds(b,{padding:[40,40],maxZoom:10,duration:.6})}
@@ -955,7 +959,7 @@ function render(){
  const L2=NEWS.filter(n=>(!sel||n.r.includes(sel))&&on.has(n.c)&&dayN(n.d)<=per&&(!q||n.t.toLowerCase().includes(q)));
  let last='',h=`<div class="count">${L2.length} știri${sel?' despre '+esc(sel):''}${per<99999?`, ultimele ${per} zile`:''}</div>`;
  for(const n of L2){if(n.d!==last){h+=`<div class="day">${esc(fd(n.d))}</div>`;last=n.d}
-  h+=`<div class="it"><a href="${esc(n.u)}" target="_blank" rel="noopener">${esc(n.t)}</a><div class="meta">${n.r.map(x=>`<span class="rd${isDex(x)?' dex':''}">${esc(x)}</span>`).join('')}<span class="tag t-${n.c}">${esc(CAT[n.c]||n.c)}</span><span>${esc(n.s)}</span></div></div>`}
+  h+=`<div class="it"><a href="${esc(n.u)}" target="_blank" rel="noopener">${esc(n.t)}</a><div class="meta">${n.r.map(x=>`<span class="rd${isDex(x)?' dex':''}">${esc(rlab(x))}${isMd(x)?' <small class="cc">MD</small>':''}</span>`).join('')}<span class="tag t-${n.c}">${esc(CAT[n.c]||n.c)}</span><span>${esc(n.s)}</span></div></div>`}
  if(!L2.length)h+='<p style="color:var(--mute)">Nicio știre pentru filtrele alese. Încearcă o perioadă mai lungă.</p>';
  document.getElementById('list').innerHTML=h}
 render();
