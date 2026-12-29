@@ -682,10 +682,10 @@ header p{margin:0;opacity:.92;max-width:80ch;font-size:15px}
 .kpi span{font-size:13px;opacity:.92}
 .est{margin-top:12px;padding-top:10px;border-top:1px solid #ffffff40}.estt{display:block;font-size:13px;opacity:.92;margin-bottom:4px}
 .yrs{display:flex;flex-wrap:wrap;gap:8px}
-.yr{position:relative}.yr summary{list-style:none;cursor:pointer;background:#ffffff1f;border:1px solid #ffffff40;border-radius:8px;padding:5px 10px;min-height:44px;display:flex;align-items:baseline;gap:8px}.yr summary::-webkit-details-marker{display:none}
-.yr summary:hover,.yr[open] summary{background:#ffffff33}.yr summary em{font-style:normal;font-size:13px;opacity:.9}.yr summary b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}.yr summary small{font-size:12px;opacity:.85}
-.yr .dd{position:absolute;top:calc(100% + 6px);left:0;z-index:1200;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 24px #0004;padding:10px 12px;width:min(420px,88vw);max-height:60vh;overflow:auto;font-size:14px}
-.yr .dd li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid var(--line)}.yr .dd ul{list-style:none;margin:0;padding:0}.yr .dd li span{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}.yr .dd p{margin:8px 0 0;font-size:12px;color:var(--mute)}
+.yrb{font:inherit;color:#fff;cursor:pointer;background:#ffffff1f;border:1px solid #ffffff40;border-radius:8px;padding:5px 10px;min-height:44px;display:flex;align-items:baseline;gap:8px}
+.yrb:hover,.yrb[aria-expanded=true]{background:#ffffff38;border-color:#fff}.yrb:focus-visible{outline:2px solid #fff;outline-offset:2px}.yrb em{font-style:normal;font-size:13px;opacity:.9}.yrb b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}.yrb small{font-size:12px;opacity:.85}
+.yrp{margin-top:8px;background:var(--bg);color:var(--ink);border-radius:8px;padding:10px 12px;max-width:640px;font-size:14px}
+.yrp ul{list-style:none;margin:0;padding:0}.yrp li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid var(--line)}.yrp .n{min-width:0}.yrp .v{flex:none;white-space:nowrap;color:var(--mute);font-variant-numeric:tabular-nums}.yrp p{margin:8px 0 0;font-size:12px;color:var(--mute)}
 .kpi i{display:inline-block;width:22px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle}
 main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(340px,1fr);max-width:1500px;margin:0 auto}
 .mapbox{position:relative}
@@ -751,7 +751,7 @@ footer{max-width:1500px;margin:0 auto;padding:14px 16px 28px;font-size:13px;colo
 <h1>Autostrăzi și drumuri expres: deschis, în lucru, urmează</h1>
 <p>Traseele sunt desenate după OpenStreetMap și colorate după stadiul fiecărui tronson. Apasă pe un drum ca să vezi tronsonul și ultimele știri; folosește lista din dreapta pentru știrile din presă, actualizate zilnic.</p>
 <div class="kpis" id="kpis"></div>
-<div class="est"><span class="estt">Estimări de deschidere (km de autostradă și drum expres)</span><div class="yrs" id="yrs"></div></div>
+<div class="est"><span class="estt">Estimări de deschidere (km de autostradă și drum expres)</span><div class="yrs" id="yrs"></div><div class="yrp" id="yrp" hidden></div></div>
 </div></header>
 <main>
 <div class="mapbox">
@@ -800,12 +800,15 @@ document.getElementById('kpis').innerHTML=[
  [NEWS.filter(n=>dayN(n.d)<=7).length,'știri în ultimele 7 zile',null],
  [NEWS.filter(n=>n.c==='deschidere'&&dayN(n.d)<=30).length,'despre deschideri în ultimele 30 de zile',null]
 ].map(([v,l,c])=>`<div class="kpi"><b>${esc(v.toLocaleString('ro-RO'))}</b><span>${c?`<i style="background:${c}"></i>`:''}${esc(l)}</span></div>`).join('');
-{const yrs=[2027,2028,2029,2030],fk=v=>v.toLocaleString('ro-RO',{maximumFractionDigits:0});
- const later=CAL.filter(r=>r.y>2030);
- document.getElementById('yrs').innerHTML=yrs.map(y=>{const rr=CAL.filter(r=>r.y===y),km=rr.reduce((s,r)=>s+r.km,0);
-  return `<details class="yr"><summary><em>${y}</em><b>${fk(km)} km</b><small>${rr.length} tronsoane</small></summary><div class="dd"><ul>${rr.map(r=>`<li>${esc(r.n)}<span>${esc(r.km.toLocaleString('ro-RO'))} km</span></li>`).join('')}</ul><p>Termene estimate de constructori și CNAIR, după calendarul <a href="https://130km.ro/calendar.html" target="_blank" rel="noopener">130km.ro</a>. Doar tronsoane aflate deja în execuție; multe termene au alunecat în trecut.</p></div></details>`}).join('')+(later.length?`<details class="yr"><summary><em>după 2030</em><b>${fk(later.reduce((s,r)=>s+r.km,0))} km</b><small>${later.length} tronsoane</small></summary><div class="dd"><ul>${later.map(r=>`<li>${esc(r.y+' · '+r.n)}<span>${esc(r.km.toLocaleString('ro-RO'))} km</span></li>`).join('')}</ul></div></details>`:'');
- const ds=[...document.querySelectorAll('.yr')];ds.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)ds.forEach(o=>o!==d&&(o.open=false))}));
- document.addEventListener('click',e=>{if(!e.target.closest('.yr'))ds.forEach(o=>o.open=false)})}
+{const yrs=[2027,2028,2029,2030,'>'],fk=v=>v.toLocaleString('ro-RO',{maximumFractionDigits:0});
+ const grp=y=>CAL.filter(r=>y==='>'?r.y>2030:r.y===y);
+ const box=document.getElementById('yrs'),pan=document.getElementById('yrp');
+ box.innerHTML=yrs.map(y=>{const rr=grp(y);if(!rr.length)return'';return `<button class="yrb" type="button" aria-expanded="false" data-y="${y}"><em>${y==='>'?'după 2030':y}</em><b>${fk(rr.reduce((s,r)=>s+r.km,0))} km</b><small>${rr.length} tronsoane</small></button>`}).join('');
+ let cur=null;const close=()=>{cur=null;pan.hidden=true;box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-expanded','false'))};
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const y=b.dataset.y;if(cur===y){close();return}close();cur=y;b.setAttribute('aria-expanded','true');const rr=grp(y==='>'?'>':+y);
+  pan.innerHTML=`<ul>${rr.map(r=>`<li><span class="n">${esc((y==='>'?r.y+' · ':'')+r.n)}</span><span class="v">${esc(r.km.toLocaleString('ro-RO'))} km</span></li>`).join('')}</ul><p>Termene estimate de constructori și CNAIR, după calendarul <a href="https://130km.ro/calendar.html" target="_blank" rel="noopener">130km.ro</a>. Sunt incluse doar tronsoanele aflate deja în execuție; multe termene au alunecat în trecut.</p>`;pan.hidden=false});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)close()});
+ document.addEventListener('click',e=>{if(cur&&!e.target.closest('.est'))close()})}
 document.getElementById('upd').textContent='Actualizat: '+fd(META.updated)+'.';
 
 // map
