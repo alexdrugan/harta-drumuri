@@ -847,7 +847,7 @@ if(MD)L.polygon(MD.p.map(pg=>pg.map(ll)),{renderer:rB,pane:'base',color:C.ro,wei
 // text labels, shown by zoom
 const labels=[];
 const lab=(lat,lon,html,cls,minZ,maxZ)=>{const m=L.marker([lat,lon],{pane:'lbl',icon:L.divIcon({className:'',html:`<span class="${cls}">${html}</span>`,iconSize:[0,0]}),interactive:false,keyboard:false});labels.push([m,minZ,maxZ??99])};
-[['Ucraina',48.15,25.0],['Ungaria',47.3,21.0],['Serbia',44.85,20.75],['Bulgaria',43.75,25.3],['Republica Moldova',47.55,28.25],['Marea Neagră',43.75,29.75]].forEach(([n,y,x])=>lab(y,x,esc(n),'tl nb',6,n==='Republica Moldova'?8:99));
+[['Ucraina',48.15,25.0],['Ungaria',47.3,21.0],['Serbia',44.85,20.75],['Bulgaria',43.75,25.3],['Republica Moldova',47.55,28.25],['Marea Neagră',43.75,29.75]].forEach(([n,y,x])=>lab(y,x,esc(n),'tl nb',6,n==='Republica Moldova'?7.25:99));
 const JUDL=GEO.jud.filter(j=>j.n).map(j=>[j.n,j.c[0],j.c[1]]).concat(GEO.mdl||[]),RNL=[];
 
 // roads
