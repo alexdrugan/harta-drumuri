@@ -685,6 +685,7 @@ main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(340px,1fr);max-wi
 .mapbox{position:relative}
 #map{height:calc(100vh - 128px);min-height:540px;background:light-dark(#dfe9ef,#0b1216)}
 .leg{position:absolute;left:10px;bottom:10px;z-index:500;background:color-mix(in srgb,var(--bg) 92%,transparent);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px;box-shadow:0 2px 10px #0002}
+.leg summary{cursor:pointer;font-weight:700;min-height:28px;display:flex;align-items:center}.leg details[open] summary{margin-bottom:4px}
 .leg b{display:block;font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
 .leg label{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:30px}
 .leg small{display:block;color:var(--mute);font-size:12px;line-height:1.2;margin:-4px 0 4px 66px}
@@ -770,8 +771,8 @@ const GEO={"jud":[{"n":"Satu Mare","p":[[[[22.563,47.7572],[22.6377,47.7716],[22
 <script>
 {
 const th=document.documentElement.dataset.theme;const DARK=th==='dark'||(!th&&matchMedia('(prefers-color-scheme: dark)').matches);
-const C=DARK?{open:'#2fbf6b',work:'#f59e0b',plan:'#a78bfa',bg:'#0f1512',land:'#1b2520',nb:'#141b17',jud:'#33433a',judb:'#6b7f73',ro:'#6f8578',wat:'#2b5a74',sea:'#0b1216',ink:'#e8efe9',dn:'#5e6f66',dj:'#334139',cf:'#6c7872'}
- :{open:'#0b7d3e',work:'#d97706',plan:'#7c3aed',bg:'#ffffff',land:'#f6f4ee',nb:'#e9e9e4',jud:'#c9c6bb',judb:'#9a9588',ro:'#7a776c',wat:'#7fb3d5',sea:'#dfe9ef',ink:'#14201a',dn:'#a8a294',dj:'#d3cec2',cf:'#8f8b82'};
+const C=DARK?{open:'#2fbf6b',work:'#f59e0b',plan:'#a78bfa',bg:'#0f1512',land:'#1b2520',nb:'#141b17',jud:'#33433a',judb:'#9db3a6',ro:'#6f8578',wat:'#2b5a74',sea:'#0b1216',ink:'#e8efe9',dn:'#93a399',dj:'#4d5d54',cf:'#7d8a83'}
+ :{open:'#0b7d3e',work:'#d97706',plan:'#7c3aed',bg:'#ffffff',land:'#f6f4ee',nb:'#e9e9e4',jud:'#c9c6bb',judb:'#7d786b',ro:'#7a776c',wat:'#7fb3d5',sea:'#dfe9ef',ink:'#14201a',dn:'#8f8879',dj:'#c9c3b5',cf:'#7a766d'};
 const ST={o:{k:'open',l:'Deschis',sub:'în circulație',c:C.open,d:null},w:{k:'work',l:'În lucru',sub:'șantier, constructor desemnat',c:C.work,d:[9,5]},p:{k:'plan',l:'Urmează',sub:'în proiectare, licitație sau blocat',c:C.plan,d:[2,6]}};
 const S2K={open:'o',work:'w',plan:'p'};
 const CAT={deschidere:'Deschideri',intarziere:'Întârzieri / blocaje',contract:'Contracte / licitații',progres:'Stadiu lucrări',trafic:'Trafic / restricții'};
@@ -792,7 +793,7 @@ document.getElementById('kpis').innerHTML=[
 document.getElementById('upd').textContent='Actualizat: '+fd(META.updated)+'.';
 
 // map
-const map=L.map('map',{zoomSnap:.25,zoomDelta:.5,attributionControl:false,minZoom:6,maxZoom:14,preferCanvas:true}).fitBounds([[43.62,20.26],[48.27,29.7]]);
+const map=L.map('map',{zoomSnap:.25,zoomDelta:.5,attributionControl:false,minZoom:6,maxZoom:12.5,preferCanvas:true}).fitBounds([[43.62,20.26],[48.27,29.7]]);
 [['base',300],['det',350],['roads',420],['lbl',460]].forEach(([n,z])=>{map.createPane(n).style.zIndex=z});
 map.getPane('lbl').style.pointerEvents='none';
 const rB=L.canvas({pane:'base'}),rR=L.canvas({pane:'roads',tolerance:7});
@@ -808,7 +809,7 @@ DET.rv.forEach(([n,a])=>L.polyline(dec(a),{renderer:rD,pane:'det',color:C.wat,we
 DET.dj.forEach(([r,a])=>L.polyline(dec(a),{renderer:rD,pane:'det',color:C.dj,weight:1,interactive:false}).addTo(DL.dj));
 DET.cf.forEach(([k,a])=>L.polyline(dec(a),{renderer:rD,pane:'det',color:C.cf,weight:k==='m'?1.3:.9,dashArray:'5 3',interactive:false}).addTo(DL.cf));
 const dnLines=DET.dn.map(([r,a])=>{const c=dec(a);return [r,c,L.polyline(c,{renderer:rD,pane:'det',color:C.dn,weight:1.4,interactive:false,lineCap:'round',lineJoin:'round'}).addTo(DL.dn)]});
-GEO.jud.forEach(j=>L.polygon(j.p.map(pg=>pg.map(ll)),{renderer:rD,pane:'det',color:C.judb,weight:1.2,dashArray:'6 4',fill:false,interactive:false}).addTo(map));
+GEO.jud.forEach(j=>L.polygon(j.p.map(pg=>pg.map(ll)),{renderer:rD,pane:'det',color:C.judb,weight:1.3,opacity:.9,dashArray:'7 4',fill:false,interactive:false}).addTo(map));
 const rivers=GEO.riv.map(r=>{const big=r.n==='Danube'||r.n==='Dunărea';return [L.polyline(ll(r.p),{renderer:rB,pane:'base',color:C.wat,weight:big?2.2:1.1,interactive:false}).addTo(map),big]});
 L.geoJSON({type:'Feature',geometry:RO},{renderer:rB,pane:'base',style:{color:C.ro,weight:1.6,fill:false},interactive:false}).addTo(map);
 
@@ -854,7 +855,7 @@ function restyle(){const z=map.getZoom(),f=Math.max(.75,Math.min(2.2,(z-5.5)*.42
  rivers.forEach(([pl,big])=>pl.setStyle({weight:(big?2.2:1.1)*Math.min(1.8,Math.max(.8,(z-5)*.35))}));
  [['rv',8],['dj',9.5],['dn',6.75],['cf',8]].forEach(([k,mz])=>{const on=z>=mz;if(on&&!map.hasLayer(DL[k]))DL[k].addTo(map);else if(!on&&map.hasLayer(DL[k]))map.removeLayer(DL[k])});
  rivers.forEach(([pl,big])=>{const on=big||z<8;if(on&&!map.hasLayer(pl))pl.addTo(map);else if(!on&&map.hasLayer(pl))map.removeLayer(pl)});
- const dw=z<8?1:z<10?1.6:z<12?2.4:3.2;dnLines.forEach(d=>d[2].setStyle({weight:dw}));
+ const dw=z<8?1.1:z<10?1.7:z<12?2.4:3;dnLines.forEach(d=>d[2].setStyle({weight:dw}));
  labels.forEach(([m,minZ])=>{const on=z>=minZ;if(on&&!map.hasLayer(m))m.addTo(map);else if(!on&&map.hasLayer(m))map.removeLayer(m)})}
 map.on('zoomend',restyle);restyle();
 
@@ -864,6 +865,7 @@ const dnMid=[];dnLines.forEach(([r,c])=>{if(r==='?'||c.length<6)return;dnMid.pus
 function places(){dynL.clearLayers();const z=map.getZoom(),b=map.getBounds().pad(.05),occ=[],n0=performance.now();
  const fits=(p,w,h)=>{const r=[p.x-w/2-3,p.y-h/2-2,p.x+w/2+3,p.y+h/2+2];if(occ.some(o=>r[0]<o[2]&&r[2]>o[0]&&r[1]<o[3]&&r[3]>o[1]))return false;occ.push(r);return true};
  const put=(lat,lon,html,cls,w,h)=>{const p=map.latLngToContainerPoint([lat,lon]);if(!fits(p,w,h))return;L.marker([lat,lon],{pane:'lbl',icon:L.divIcon({className:'',html:`<span class="${cls}">${html}</span>`,iconSize:[0,0]}),interactive:false,keyboard:false}).addTo(dynL)};
+ labels.forEach(([m])=>{if(map.hasLayer(m)&&/shield/.test(m.options.icon.options.html)){const p=map.latLngToContainerPoint(m.getLatLng());occ.push([p.x-22,p.y-11,p.x+22,p.y+11])}});
  let cnt=0;const lim=z<8?60:z<10?220:420;
  for(const [n,x,y,t,pop] of PL){if(cnt>=lim)break;
   const tier=t===0?(pop>250000?1:pop>90000?2:3):t===1?4:5;
@@ -887,7 +889,8 @@ map.on('moveend zoomend',places);places();
 // legend
 const cnt={o:0,w:0,p:0};SEG.forEach(s=>cnt[S2K[s.s]]++);
 const sw=k=>{const st=ST[k];return `<svg class="sw" viewBox="0 0 34 8" aria-hidden="true"><line x1="1" y1="4" x2="33" y2="4" stroke="${C.bg}" stroke-width="8" stroke-linecap="round"/><line x1="2" y1="4" x2="32" y2="4" stroke="${st.c}" stroke-width="5" ${st.d?`stroke-dasharray="${st.d.join(' ')}"`:'stroke-linecap="round"'}/></svg>`};
-document.getElementById('leg').innerHTML='<b>Stadiu</b>'+Object.entries(ST).map(([k,v])=>`<label><input type="checkbox" checked data-k="${k}">${sw(k)}${esc(v.l)} <span style="color:var(--mute)">(${cnt[k]} tronsoane)</span></label><small>${esc(v.sub)}</small>`).join('')+`<b style="margin-top:6px">Traseu aproximativ</b><label style="cursor:default"><svg class="sw" viewBox="0 0 34 14" style="height:14px" aria-hidden="true"><line x1="5" y1="7" x2="29" y2="7" stroke="${C.work}" stroke-opacity=".25" stroke-width="12" stroke-linecap="round"/><line x1="3" y1="7" x2="31" y2="7" stroke="${C.work}" stroke-width="4" stroke-dasharray="3 5"/></svg>Bandă lată + linie punctată</label><small>unde OSM nu are încă traseul</small>`;
+document.getElementById('leg').innerHTML='<details id="legd"><summary>Legendă</summary><b>Stadiu</b>'+Object.entries(ST).map(([k,v])=>`<label><input type="checkbox" checked data-k="${k}">${sw(k)}${esc(v.l)} <span style="color:var(--mute)">(${cnt[k]} tronsoane)</span></label><small>${esc(v.sub)}</small>`).join('')+`<b style="margin-top:6px">Traseu aproximativ</b><label style="cursor:default"><svg class="sw" viewBox="0 0 34 14" style="height:14px" aria-hidden="true"><line x1="5" y1="7" x2="29" y2="7" stroke="${C.work}" stroke-opacity=".25" stroke-width="12" stroke-linecap="round"/><line x1="3" y1="7" x2="31" y2="7" stroke="${C.work}" stroke-width="4" stroke-dasharray="3 5"/></svg>Bandă lată + linie punctată</label><small>unde OSM nu are încă traseul</small><b style="margin-top:6px">Hartă de bază</b>${[[C.dn,2.5,'','Drum național (DN)'],[C.dj,2,'','Drum județean'],[C.cf,1.5,'5 3','Cale ferată'],[C.judb,1.5,'7 4','Limită de județ']].map(([c,w,d,l])=>`<label style="cursor:default"><svg class="sw" viewBox="0 0 34 14" style="height:14px" aria-hidden="true"><line x1="3" y1="7" x2="31" y2="7" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d}"/></svg>${l}</label>`).join('')}<label style="cursor:default"><span class="dnsh" style="transform:none">DN 1</span> număr de drum &nbsp;<span class="tl jn" style="transform:none">ieșire</span></label></details>`;
+if(matchMedia('(min-width:901px)').matches)document.getElementById('legd').open=true;
 document.getElementById('leg').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;e.target.checked?groups[k].addTo(map):map.removeLayer(groups[k])});
 
 // road buttons
