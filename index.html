@@ -707,6 +707,7 @@ aside{border-left:1px solid var(--line);display:flex;flex-direction:column;heigh
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .rbtn{font:inherit;font-weight:800;font-size:13px;color:#fff;background:var(--sign);border:2px solid transparent;border-radius:4px;padding:3px 7px;min-height:32px;min-width:40px;cursor:pointer}
 .rbtn.dex{background:#c1121f}
+.rbtn.dn{background:#c8102e}
 .rbtn[aria-pressed=true]{border-color:var(--ink);outline:2px solid var(--bg);outline-offset:-4px}
 :focus-visible{outline:3px solid var(--work);outline-offset:2px}
 #list{overflow-y:auto;flex:1;padding:0 14px 16px}
@@ -845,8 +846,8 @@ if(MD)L.polygon(MD.p.map(pg=>pg.map(ll)),{renderer:rB,pane:'base',color:C.ro,wei
 
 // text labels, shown by zoom
 const labels=[];
-const lab=(lat,lon,html,cls,minZ)=>{const m=L.marker([lat,lon],{pane:'lbl',icon:L.divIcon({className:'',html:`<span class="${cls}">${html}</span>`,iconSize:[0,0]}),interactive:false,keyboard:false});labels.push([m,minZ])};
-[['Ucraina',48.15,25.0],['Ungaria',47.3,21.0],['Serbia',44.85,20.75],['Bulgaria',43.75,25.3],['Republica Moldova',46.45,28.55],['Marea Neagră',43.75,29.75]].forEach(([n,y,x])=>lab(y,x,esc(n),'tl nb',6));
+const lab=(lat,lon,html,cls,minZ,maxZ)=>{const m=L.marker([lat,lon],{pane:'lbl',icon:L.divIcon({className:'',html:`<span class="${cls}">${html}</span>`,iconSize:[0,0]}),interactive:false,keyboard:false});labels.push([m,minZ,maxZ??99])};
+[['Ucraina',48.15,25.0],['Ungaria',47.3,21.0],['Serbia',44.85,20.75],['Bulgaria',43.75,25.3],['Republica Moldova',47.55,28.25],['Marea Neagră',43.75,29.75]].forEach(([n,y,x])=>lab(y,x,esc(n),'tl nb',6,n==='Republica Moldova'?8:99));
 const JUDL=GEO.jud.filter(j=>j.n).map(j=>[j.n,j.c[0],j.c[1]]).concat(GEO.mdl||[]),RNL=[];
 
 // roads
@@ -877,7 +878,7 @@ const RN={A0:'Autostrada de Centură a Bucureștiului',A1:'Autostrada București
 const byRoad={};SEG.forEach((s,i)=>(byRoad[s.r]=byRoad[s.r]||[]).push(i));
 const mid=p=>p[Math.floor(p.length/2)];
 Object.entries(byRoad).forEach(([r,ii])=>{const best=ii.reduce((a,b)=>SEG[b].p.length>SEG[a].p.length?b:a);
- ii.forEach(i=>{const p=mid(SEG[i].p);lab(p[1],p[0],esc(r),/^[MR]\d/.test(r)?'dnsh':'shield'+(isDex(r)?' dex':''),i===best?6:8.5)});
+ if(!/^[MR]\d/.test(r))ii.forEach(i=>{const p=mid(SEG[i].p);lab(p[1],p[0],esc(r),'shield'+(isDex(r)?' dex':''),i===best?6:8.5)});
  if(RN[r]){const q=SEG[best].p,at=f=>q[Math.min(q.length-1,Math.floor(q.length*f))];RNL.push([RN[r],[.5,1/3,2/3,.2,.8].map(at),isDex(r)])}});
 let sel='';
 function restyle(){const z=map.getZoom(),f=Math.max(.75,Math.min(2.2,(z-5.5)*.42+.75));
@@ -888,7 +889,7 @@ function restyle(){const z=map.getZoom(),f=Math.max(.75,Math.min(2.2,(z-5.5)*.42
  [['rv',8],['dj',9.5],['dn',6.75],['cf',8]].forEach(([k,mz])=>{const on=z>=mz&&(SHOW[k]??1);if(on&&!map.hasLayer(DL[k]))DL[k].addTo(map);else if(!on&&map.hasLayer(DL[k]))map.removeLayer(DL[k])});
  rivers.forEach(([pl,big])=>{const on=big||z<8;if(on&&!map.hasLayer(pl))pl.addTo(map);else if(!on&&map.hasLayer(pl))map.removeLayer(pl)});
  const dw=z<8?1.1:z<10?1.7:z<12?2.4:3;dnLines.forEach(d=>d[2].setStyle({weight:dw}));
- labels.forEach(([m,minZ])=>{const on=z>=minZ;if(on&&!map.hasLayer(m))m.addTo(map);else if(!on&&map.hasLayer(m))map.removeLayer(m)})}
+ labels.forEach(([m,minZ,maxZ])=>{const on=z>=minZ&&z<maxZ;if(on&&!map.hasLayer(m))m.addTo(map);else if(!on&&map.hasLayer(m))map.removeLayer(m)})}
 map.on('zoomend',restyle);restyle();
 
 // places, exits and DN numbers: drawn for the visible area only, biggest first, without overlaps
@@ -937,7 +938,7 @@ document.getElementById('leg').addEventListener('change',e=>{const bk=e.target.d
 // road buttons
 const roads=Object.keys(byRoad).concat(NEWS.flatMap(n=>n.r)).filter((v,i,a)=>a.indexOf(v)===i).sort(rsort);
 const rb=document.getElementById('rbtns');
-rb.innerHTML=`<button class="chip" data-r="" aria-pressed="true">Toate</button>`+roads.map(r=>`<button class="rbtn${isDex(r)?' dex':''}" data-r="${esc(r)}" aria-pressed="false">${esc(r)}</button>`).join('');
+rb.innerHTML=`<button class="chip" data-r="" aria-pressed="true">Toate</button>`+roads.map(r=>`<button class="rbtn${isDex(r)?' dex':/^[MR]\d/.test(r)?' dn':''}" data-r="${esc(r)}" aria-pressed="false">${esc(r)}</button>`).join('');
 rb.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.r,true)});
 function pick(r,zoom){sel=r;rb.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===r));restyle();render();
  if(zoom&&r&&byRoad[r]){const b=L.latLngBounds(byRoad[r].flatMap(i=>ll(SEG[i].p)));map.flyToBounds(b,{padding:[40,40],maxZoom:10,duration:.6})}
