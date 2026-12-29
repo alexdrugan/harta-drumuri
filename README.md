@@ -4,4 +4,4 @@ Hartă interactivă cu tronsoanele deschise, în lucru și planificate, plus șt
 
 **Site:** https://alexdrugan.github.io/harta-drumuri/
 
-Trasee: © contribuitorii [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL). Unde OSM nu are încă traseul, linia este aproximativă. Stadiul tronsoanelor și o parte din știri: [130km.ro](https://130km.ro). Știrile trimit la articolele originale.
+Trasee: © contribuitorii [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL). Unde OSM nu are încă traseul, linia este aproximativă. Stadiul tronsoanelor și termenele: surse publice, presă și site-uri care urmăresc proiectele de infrastructură. Știrile trimit la articolele originale.
