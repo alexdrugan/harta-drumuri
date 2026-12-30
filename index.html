@@ -700,6 +700,7 @@ main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(340px,1fr);max-wi
 .tool b{display:block;font-size:15px;font-weight:800}.tool small{display:block;font-size:12.5px;color:var(--mute);margin-top:1px;white-space:nowrap}
 .tool .ta{color:var(--sign);font-weight:800;font-size:18px;margin-left:2px}
 @media(max-width:600px){.tools .wrap{padding:8px 10px;gap:8px}.tools h2{display:none}.tool{padding:5px 10px 5px 5px;gap:8px}.tool .ti{width:32px;height:32px;font-size:17px}.tool b{font-size:14px}.tool small{font-size:12px}.tool .ta{display:none}.tool{flex:1 1 0;min-width:0;padding-right:6px;gap:7px}.tool small{display:none}.tool b{font-size:12px;letter-spacing:-.01em}.tool{padding:5px;gap:6px}.tool .ti{width:26px;height:26px;font-size:15px}.mapbox .leg{max-width:calc(100% - 20px)}.mapbox .leg .lk{flex-wrap:nowrap}}
+@media(max-width:960px){.tools h2{display:none}}
 @media(max-width:374px){.tool{padding:8px 6px}.tool .ti{display:none}}
 
 
@@ -788,6 +789,44 @@ aside{border-left:1px solid var(--line);display:flex;flex-direction:column;heigh
 .tl.dot::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--ink);border:1px solid var(--bg);margin-right:4px;vertical-align:middle}
 footer{max-width:1500px;margin:0 auto;padding:14px 16px 28px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}#map{height:66vh;min-height:400px}aside{height:auto;border-left:0;border-top:1px solid var(--line)}#list{max-height:80vh}.leg{font-size:13px}}
+/* Varianta B (30 dec): hartă pe tot ecranul, panou plutitor / foaie de jos pe telefon */
+header{padding:6px 14px}
+.hd{flex-wrap:nowrap;gap:6px 18px}
+header h1{font-size:17px;white-space:nowrap}
+.kpi:nth-child(n+3){display:none}.kpis{flex-wrap:nowrap;gap:4px 14px}.kpi b{font-size:16px}
+.estt{display:none}.est{flex-wrap:nowrap;margin-left:auto}.yrs{flex-wrap:nowrap}.yrb{min-height:30px;padding:2px 8px}.yrb small{display:none}.yrb b{font-size:14px}
+.tools .wrap{padding:5px 14px}.tool{padding:3px 10px 3px 3px}.tool .ti{width:28px;height:28px;font-size:15px;border-radius:7px}.tool small{display:none}.tool b{font-size:14px}.tool .ta{display:none}
+@media(max-width:1180px){.hd{flex-wrap:wrap}.est{margin-left:0}}
+@media(max-width:600px){.hd{flex-wrap:wrap}.kpis{flex-wrap:wrap}.est{width:100%}.yrs{overflow-x:auto}}
+main{display:block;position:relative;max-width:none}
+#map{height:calc(100vh - var(--hh,64px))}
+aside{position:absolute;top:12px;right:12px;bottom:12px;width:390px;height:auto;min-height:0;z-index:800;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 30px #0003;overflow:hidden;transition:transform .25s}
+.srch{right:446px}
+aside.shut{transform:translateX(calc(100% + 24px));visibility:hidden}
+main{overflow-x:clip}aside{transition:transform .25s,visibility .25s}
+.shd{flex:none;background:var(--bg)}
+@media(max-width:600px){.tools .tool{flex:1 1 0;min-width:0;justify-content:center;text-align:center;padding:6px 6px}.tools .tool b{font-size:13px;line-height:1.15}}
+@media(max-width:430px){.tools .tool .ti{display:none}}
+@media(max-width:360px){.tools .wrap{gap:6px;padding:6px 8px}.tools .tool b{font-size:12px}}
+.ptog{position:absolute;z-index:810;top:24px;right:401px;font:inherit;font-weight:700;font-size:13px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px 0 0 10px;border-right:0;padding:8px 8px;box-shadow:0 2px 10px #0002;cursor:pointer}
+main.pshut .ptog{right:12px;border-radius:10px;border-right:1px solid var(--line);padding:8px 12px}main.pshut .srch{right:200px}
+.grab{display:none}
+@media(max-width:900px){
+ #map{height:calc(100svh - var(--hh,64px))!important;min-height:0}
+ aside{z-index:1100;position:fixed;top:auto;left:0;right:0;bottom:0;width:auto;height:78svh;border-radius:18px 18px 0 0;transform:translateY(calc(100% - 150px));border-bottom:0}
+ aside.up{transform:none;overflow-y:auto;overscroll-behavior:contain}
+ aside.shut{visibility:visible}
+ aside{display:block;overflow:hidden}aside .pn{display:block}aside #list{overflow:visible;max-height:none}
+ .shd{position:sticky;top:0;z-index:3;border-radius:18px 18px 0 0}
+ .mapbox .leg{max-height:calc(100% - 224px)}
+ aside.up .grab::after{content:"Înapoi la hartă ▾";display:block;margin-top:4px;font-size:12px;font-weight:700;line-height:1.2;color:var(--mute)}
+ aside.shut{transform:translateY(calc(100% - 150px))}
+ .grab{display:block;width:100%;border:0;background:none;padding:8px 0 2px;cursor:pointer}.grab::before{content:"";display:block;margin:0 auto;width:44px;height:5px;border-radius:3px;background:var(--line)}
+ .srch{right:10px}.ptog{display:none}
+ .leg{bottom:160px}
+ footer{padding-bottom:170px}
+}
+.ptog:focus-visible,.grab:focus-visible{outline:3px solid var(--sign);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -870,7 +909,7 @@ document.getElementById('kpis').innerHTML=[
 document.getElementById('upd').textContent='Actualizat: '+fd(META.updated)+'.';
 
 // map
-const map=L.map('map',{zoomSnap:.25,zoomDelta:.5,attributionControl:false,minZoom:6,maxZoom:12.5,preferCanvas:true}).fitBounds([[43.62,20.26],[48.3,30.1]]);
+const map=L.map('map',{zoomSnap:.25,zoomDelta:.5,attributionControl:false,minZoom:6,maxZoom:12.5,preferCanvas:true}).fitBounds([[43.62,20.26],[48.3,30.1]],innerWidth>900?{paddingBottomRight:[410,0]}:{paddingBottomRight:[0,150]});
 [['base',300],['det',350],['roads',420],['lbl',460]].forEach(([n,z])=>{map.createPane(n).style.zIndex=z});
 map.getPane('lbl').style.pointerEvents='none';
 const rB=L.canvas({pane:'base'}),rR=L.canvas({pane:'roads',tolerance:7});
@@ -1026,7 +1065,17 @@ render();
  const sel=(id,push)=>{tabs.forEach(b=>{const on=b.id===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on});if(push)history.replaceState(null,'',id==='tb-l'?'#legislatie':location.pathname+location.search)};
  tabs.forEach(b=>b.addEventListener('click',()=>sel(b.id,true)));
  document.querySelector('.tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=tabs.findIndex(b=>b.getAttribute('aria-selected')==='true'),n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];sel(n.id,true);n.focus()});
- if(location.hash==='#legislatie'){sel('tb-l');if(matchMedia('(max-width:900px)').matches)setTimeout(()=>document.querySelector('.tabs').scrollIntoView({block:'start'}),50)}}
+ if(location.hash==='#legislatie'){sel('tb-l');}}
+</script>
+<script>
+(()=>{const a=document.querySelector('aside'),m=document.querySelector('main'),mob=()=>matchMedia('(max-width:900px)').matches;
+const g=document.createElement('button');g.className='grab';g.setAttribute('aria-label','Arată sau ascunde știrile');g.setAttribute('aria-expanded','false');const sh=document.createElement('div');sh.className='shd';sh.append(g,a.querySelector('.tabs'));a.prepend(sh);
+const up=v=>{a.classList.toggle('up',v);g.setAttribute('aria-expanded',v);if(!v)a.scrollTop=0};
+g.addEventListener('click',()=>up(!a.classList.contains('up')));
+a.querySelector('.tabs').addEventListener('click',()=>{if(mob())up(true)});
+const t=document.createElement('button');t.className='ptog';t.textContent='▸';t.title='Ascunde panoul cu știri';t.setAttribute('aria-label','Ascunde panoul cu știri');m.append(t);
+t.addEventListener('click',()=>{const s=a.classList.toggle('shut');m.classList.toggle('pshut',s);t.textContent=s?'◂ Știri și legislație':'▸';t.title=s?'Arată panoul cu știri':'Ascunde panoul cu știri';t.setAttribute('aria-label',t.title)});
+if(location.hash==='#legislatie'&&mob())up(true);})();
 </script>
 </body>
 </html>
