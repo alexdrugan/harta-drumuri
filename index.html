@@ -691,22 +691,24 @@ header p{margin:0;opacity:.92;max-width:80ch;font-size:15px}
 .kpi i{display:inline-block;width:22px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle}
 main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(340px,1fr);max-width:1500px;margin:0 auto}
 .mapbox{position:relative}
-.pcs{position:absolute;right:10px;bottom:10px;z-index:450;display:grid;gap:8px;max-width:300px}
-.pcard{display:flex;align-items:center;gap:10px;max-width:300px;padding:10px 12px 10px 10px;border-radius:12px;background:#ffd23f;color:#1b1b1b;text-decoration:none;box-shadow:0 4px 14px #0004;border:2px solid #1b1b1b;line-height:1.2}
-.pcard:hover{background:#ffdd66;transform:translateY(-1px)}.pcard:focus-visible{outline:3px solid var(--sign);outline-offset:2px}
-.pcard .pi{flex:none;width:38px;height:38px;border-radius:9px;background:#1b1b1b;color:#ffd23f;display:grid;place-items:center;font-size:20px}
-.pcard b{display:block;font-size:16px;font-weight:800}.pcard small{display:block;font-size:13px;margin-top:2px}.pcard .pa{flex:none;font-size:20px;font-weight:800}
-.pcard .sm{display:none}
-@media(max-width:600px){.mapbox:has(#legd[open]) .pcard{display:none}}
-@media(max-width:900px){.pcs{gap:6px}.pcard{max-width:none;padding:6px 10px 6px 6px;gap:8px;border-radius:10px}.pcard .pi{width:30px;height:30px;font-size:16px;border-radius:7px}.pcard b{font-size:14px}.pcard small{font-size:12px;margin-top:1px}.pcard .lg{display:none}.pcard .sm{display:block}.pcard .pa{font-size:17px}}
+.tools{border-bottom:1px solid var(--line);background:var(--card)}
+.tools .wrap{display:flex;align-items:center;gap:10px;padding:8px 14px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}.tools .wrap::-webkit-scrollbar{display:none}
+.tools h2{margin:0;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);white-space:nowrap;flex:none}
+.tool{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:10px;padding:6px 12px 6px 6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);color:var(--ink);text-decoration:none;line-height:1.2;box-shadow:0 1px 3px #0001;transition:border-color .15s,box-shadow .15s}
+.tool:hover{border-color:var(--sign);box-shadow:0 3px 10px #0002}.tool:focus-visible{outline:3px solid var(--sign);outline-offset:2px}
+.tool .ti{flex:none;width:36px;height:36px;border-radius:9px;background:#ffd23f;display:grid;place-items:center;font-size:19px}
+.tool b{display:block;font-size:15px;font-weight:800}.tool small{display:block;font-size:12.5px;color:var(--mute);margin-top:1px;white-space:nowrap}
+.tool .ta{color:var(--sign);font-weight:800;font-size:18px;margin-left:2px}
+@media(max-width:600px){.tools .wrap{padding:8px 10px;gap:8px}.tools h2{display:none}.tool{padding:5px 10px 5px 5px;gap:8px}.tool .ti{width:32px;height:32px;font-size:17px}.tool b{font-size:14px}.tool small{font-size:12px}.tool .ta{display:none}.tool{flex:0 0 calc(50% - 4px);min-width:0}.tool small{display:none}.tool b{font-size:13.5px}.mapbox .leg{max-width:calc(100% - 20px)}.mapbox .leg .lk{flex-wrap:nowrap}}
+
 
 #map{height:calc(100vh - var(--hh,64px));min-height:540px;background:light-dark(#dfe9ef,#0b1216)}
 .leg{position:absolute;left:10px;bottom:10px;z-index:500;background:color-mix(in srgb,var(--bg) 92%,transparent);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px;box-shadow:0 2px 10px #0002}
-.leg{max-width:280px;max-height:60%;overflow-y:auto}.leg small{white-space:normal}
+.leg{max-width:270px;max-height:60%;overflow-y:auto;padding:4px 10px;font-size:13px}.leg .lk{display:flex;flex-wrap:wrap;gap:2px 10px}.leg .lk span{display:flex;align-items:center;gap:5px;white-space:nowrap}.leg .lk .sw{width:22px}.leg .lt{margin-left:auto;padding-left:10px;font-size:12px;color:var(--open);font-weight:700;white-space:nowrap}#legd>summary{list-style:none;gap:6px;font-weight:600}.leg summary::-webkit-details-marker{display:none}#legd[open]>summary .lk{display:none}#legd>summary .lt::after{content:"Filtre ▾"}#legd[open]>summary .lt::after{content:"Ascunde ▴"}#legd[open]>summary::before{content:"Legendă și filtre";font-weight:700}.leg small{white-space:normal}
 .leg summary{cursor:pointer;font-weight:700;min-height:28px;display:flex;align-items:center}.leg details[open] summary{margin-bottom:4px}
 .leg b{display:block;font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
-.leg label{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:30px}
-.leg small{display:block;color:var(--mute);font-size:12px;line-height:1.2;margin:-4px 0 4px 66px}
+.leg label{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:28px}
+.leg small{display:block;color:var(--mute);font-size:11.5px;line-height:1.2;margin:-6px 0 3px 66px}
 .sw{width:34px;height:8px;flex:none}
 aside{border-left:1px solid var(--line);display:flex;flex-direction:column;height:calc(100vh - var(--hh,64px));min-height:540px}
 .f{padding:8px 14px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -793,12 +795,14 @@ footer{max-width:1500px;margin:0 auto;padding:14px 16px 28px;font-size:13px;colo
 <div class="kpis" id="kpis"></div>
 <div class="est"><span class="estt">Estimări deschideri:</span><div class="yrs" id="yrs"></div></div>
 </div><div class="wrap"><div class="yrp" id="yrp" hidden></div></div></header>
+<nav class="tools" aria-label="Unelte pentru șoferi"><div class="wrap"><h2>Unelte pentru șoferi</h2>
+<a class="tool" href="https://harta.live/cost-drum/"><span class="ti" aria-hidden="true">⛽</span><span><b>Cât costă drumul?</b><small>Carburant, rovinietă și viniete</small></span><span class="ta" aria-hidden="true">→</span></a>
+<a class="tool" href="https://harta.live/permis-suspendat/"><span class="ti" aria-hidden="true">🪪</span><span><b>Permis suspendat?</b><small>Calculator și test gratuit</small></span><span class="ta" aria-hidden="true">→</span></a>
+</div></nav>
 <main>
 <div class="mapbox">
 <div id="map" role="region" aria-label="Harta României cu autostrăzi și drumuri expres"></div>
 <div class="leg" id="leg"></div>
-<div class="pcs"><a class="pcard" href="https://harta.live/cost-drum/"><span class="pi" aria-hidden="true">⛽</span><span><b>Cât costă drumul?</b><small class="lg">Carburant, rovinietă și viniete, într-un singur total</small><small class="sm">Carburant și viniete</small></span><span class="pa" aria-hidden="true">→</span></a>
-<a class="pcard" href="https://harta.live/permis-suspendat/"><span class="pi" aria-hidden="true">🪪</span><span><b>Permis suspendat?</b><small class="lg">Calculează dacă poți reduce perioada și exersează testul gratuit</small><small class="sm">Calculator și test gratuit</small></span><span class="pa" aria-hidden="true">→</span></a></div>
 </div>
 <aside>
 <div class="tabs" role="tablist" aria-label="Ce vrei să vezi"><button role="tab" id="tb-n" aria-selected="true" aria-controls="pn-n">Știri despre drumuri</button><button role="tab" id="tb-l" aria-selected="false" aria-controls="pn-l" tabindex="-1">Legislație și amenzi <span class="bdg" id="lbdg"></span></button></div>
@@ -860,7 +864,7 @@ document.getElementById('kpis').innerHTML=[
   pan.innerHTML=`<p class="sm"><b>Termen anunțat: ${fk(sum(rr))} km</b> (${rr.length} tronsoane, din surse publice). <b>Fără termene incerte: ${fk(sum(rl))} km</b>, adică termenul anunțat minus tronsoanele pentru care presa, CNAIR sau observatorii independenți semnalează blocaje sau nu le includ în estimările lor.${Y===2027?' Pentru 2027, Asociația Pro Infrastructura estimează circa 130 km.':''}</p><ul>${rr.map(row).join('')}</ul>${extra.length?`<p class="sm">Mutate aici din alt an de estimarea realistă: ${extra.map(r=>esc(r.n)).join('; ')}</p>`:''}<p>Sunt incluse doar tronsoanele aflate deja în execuție. Multe termene au alunecat în trecut.</p>`;pan.hidden=false});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)close()});
  document.addEventListener('click',e=>{if(cur&&!e.target.closest('.est'))close()})}
-{const h=document.querySelector('header'),f=()=>document.documentElement.style.setProperty('--hh',h.offsetHeight+'px');f();new ResizeObserver(()=>{f();map.invalidateSize()}).observe(h)}
+{const h=document.querySelector('header'),tb=document.querySelector('.tools'),f=()=>document.documentElement.style.setProperty('--hh',h.offsetHeight+tb.offsetHeight+'px');f();const ro=new ResizeObserver(()=>{f();map.invalidateSize()});ro.observe(h);ro.observe(tb)}
 document.getElementById('upd').textContent='Actualizat: '+fd(META.updated)+'.';
 
 // map
@@ -974,8 +978,7 @@ map.on('moveend zoomend',places);places();
 // legend
 const cnt={o:0,w:0,p:0};SEG.forEach(s=>cnt[S2K[s.s]]++);
 const sw=k=>{const st=ST[k];return `<svg class="sw" viewBox="0 0 34 8" aria-hidden="true"><line x1="1" y1="4" x2="33" y2="4" stroke="${C.bg}" stroke-width="8" stroke-linecap="round"/><line x1="2" y1="4" x2="32" y2="4" stroke="${st.c}" stroke-width="5" ${st.d?`stroke-dasharray="${st.d.join(' ')}"`:'stroke-linecap="round"'}/></svg>`};
-document.getElementById('leg').innerHTML='<details id="legd"><summary>Legendă</summary><b>Stadiu</b>'+Object.entries(ST).map(([k,v])=>`<label><input type="checkbox" checked data-k="${k}">${sw(k)}${esc(v.l)} <span style="color:var(--mute)">(${cnt[k]} tronsoane)</span></label><small>${esc(v.sub)}</small>`).join('')+`<b style="margin-top:6px">Traseu aproximativ</b><label style="cursor:default"><svg class="sw" viewBox="0 0 34 14" style="height:14px" aria-hidden="true"><line x1="5" y1="7" x2="29" y2="7" stroke="${C.work}" stroke-opacity=".25" stroke-width="12" stroke-linecap="round"/><line x1="3" y1="7" x2="31" y2="7" stroke="${C.work}" stroke-width="4" stroke-dasharray="3 5"/></svg>Bandă lată + linie punctată</label><small>unde OSM nu are încă traseul</small><details style="margin-top:6px"><summary style="font-size:13px;color:var(--mute)">Hartă de bază</summary>${[['dn',C.dn,2.5,'','Drum național (DN; M, R în R. Moldova)'],['dj',C.dj,2,'','Drum județean (DJ; L în R. Moldova)'],['cf',C.cf,1.5,'5 3','Cale ferată'],['jud',C.judb,1.5,'7 4','Limită de județ sau raion']].map(([k,c,w,d,l])=>`<label><input type="checkbox" checked data-b="${k}"><svg class="sw" viewBox="0 0 34 14" style="height:14px" aria-hidden="true"><line x1="3" y1="7" x2="31" y2="7" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d}"/></svg>${l}</label>`).join('')}<label><input type="checkbox" checked data-b="sh"><span class="dnsh" style="transform:none">DN 1</span>Numere DN și DJ</label><label><input type="checkbox" checked data-b="jn"><span class="tl jn" style="transform:none">ieșire</span>Ieșiri de pe autostradă</label><small style="margin-left:24px">Drumurile mici, numerele și ieșirile apar când mărești harta.</small></details></details>`;
-if(matchMedia('(min-width:901px)').matches)document.getElementById('legd').open=true;
+document.getElementById('leg').innerHTML='<details id="legd"><summary><span class="lk">'+Object.entries(ST).map(([k,v])=>`<span>${sw(k)}${esc(v.l)}</span>`).join('')+'</span><span class="lt"></span></summary><b>Stadiu</b>'+Object.entries(ST).map(([k,v])=>`<label><input type="checkbox" checked data-k="${k}">${sw(k)}${esc(v.l)} <span style="color:var(--mute)">(${cnt[k]} tronsoane)</span></label><small>${esc(v.sub)}</small>`).join('')+`<b style="margin-top:6px">Traseu aproximativ</b><label style="cursor:default"><svg class="sw" viewBox="0 0 34 14" style="height:14px" aria-hidden="true"><line x1="5" y1="7" x2="29" y2="7" stroke="${C.work}" stroke-opacity=".25" stroke-width="12" stroke-linecap="round"/><line x1="3" y1="7" x2="31" y2="7" stroke="${C.work}" stroke-width="4" stroke-dasharray="3 5"/></svg>Bandă lată + linie punctată</label><small>unde OSM nu are încă traseul</small><details style="margin-top:6px"><summary style="font-size:13px;color:var(--mute)">Hartă de bază</summary>${[['dn',C.dn,2.5,'','Drum național (DN; M, R în R. Moldova)'],['dj',C.dj,2,'','Drum județean (DJ; L în R. Moldova)'],['cf',C.cf,1.5,'5 3','Cale ferată'],['jud',C.judb,1.5,'7 4','Limită de județ sau raion']].map(([k,c,w,d,l])=>`<label><input type="checkbox" checked data-b="${k}"><svg class="sw" viewBox="0 0 34 14" style="height:14px" aria-hidden="true"><line x1="3" y1="7" x2="31" y2="7" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d}"/></svg>${l}</label>`).join('')}<label><input type="checkbox" checked data-b="sh"><span class="dnsh" style="transform:none">DN 1</span>Numere DN și DJ</label><label><input type="checkbox" checked data-b="jn"><span class="tl jn" style="transform:none">ieșire</span>Ieșiri de pe autostradă</label><small style="margin-left:24px">Drumurile mici, numerele și ieșirile apar când mărești harta.</small></details></details>`;
 document.getElementById('leg').addEventListener('change',e=>{const bk=e.target.dataset.b;if(bk){SHOW[bk]=e.target.checked?1:0;if(bk==='jud')e.target.checked?judL.addTo(map):map.removeLayer(judL);restyle();places();return}const k=e.target.dataset.k;if(!k)return;e.target.checked?groups[k].addTo(map):map.removeLayer(groups[k])});
 
 // road buttons
