@@ -675,9 +675,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-app
 a{color:inherit}
 header{background:var(--sign);color:#fff;padding:8px 14px}
 .hd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
-.pbtn{order:5;margin-left:auto;display:inline-flex;align-items:center;gap:0;min-height:36px;padding:4px 12px;border-radius:8px;background:#fff;color:var(--sign);font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}.pbtn:hover{background:#ffe9a8}.pbtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.kpis{order:1}.est{order:3}.pbtn{order:2;margin-left:auto;display:inline-flex;align-items:center;gap:0;min-height:30px;margin-block:-3px;padding:3px 12px;border-radius:8px;background:#fff;color:var(--sign);font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}.pbtn:hover{background:#ffe9a8}.pbtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:1100px){.pbtn{order:0}}
 @media(max-width:600px){.hd{column-gap:10px}.pbtn{order:0;font-size:13px;padding:3px 9px;min-height:34px}.pbtn i{display:none}}
 @media(max-width:420px){header h1{font-size:15px}.pbtn b{display:none}}
+@media(max-width:360px){.pbtn s{display:none}}
 .wrap{max-width:1500px;margin:0 auto}
 h1{font-size:18px;line-height:1.15;margin:0;font-weight:800}
 header p{margin:0;opacity:.92;max-width:80ch;font-size:15px}
@@ -784,7 +786,7 @@ footer{max-width:1500px;margin:0 auto;padding:14px 16px 28px;font-size:13px;colo
 <body>
 <header><div class="wrap hd">
 <h1 title="Traseele sunt desenate după OpenStreetMap și colorate după stadiul fiecărui tronson.">Autostrăzi și drumuri expres</h1>
-<a class="pbtn" href="https://harta.live/permis-suspendat/" title="Calculează dacă poți reduce perioada de suspendare și exersează testul gratuit"><i aria-hidden="true" style="font-style:normal;margin-right:6px">🪪</i> Permis suspendat<b>?</b></a>
+<a class="pbtn" href="https://harta.live/permis-suspendat/" title="Calculează dacă poți reduce perioada de suspendare și exersează testul gratuit"><i aria-hidden="true" style="font-style:normal;margin-right:6px">🪪</i> Permis<s style="text-decoration:none">&nbsp;suspendat</s><b>?</b></a>
 <div class="kpis" id="kpis"></div>
 <div class="est"><span class="estt">Estimări deschideri:</span><div class="yrs" id="yrs"></div></div>
 </div><div class="wrap"><div class="yrp" id="yrp" hidden></div></div></header>
