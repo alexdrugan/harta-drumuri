@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Permis suspendat: calculator, acte și test gratuit 13 din 15</title>
+<meta name="description" content="Află dacă poți reduce suspendarea permisului cu o treime, până când depui cererea și ce acte îți trebuie. Test gratuit cu întrebări explicate, fără cont.">
+<link rel="canonical" href="https://harta.live/permis-suspendat/">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1512);--ink:light-dark(#14201a,#e8efe9);--mute:light-dark(#526158,#a5b5ab);--line:light-dark(#d5ded8,#2b3a32);--sign:#0b6b3a;--ok:light-dark(#0b6b3a,#5fd694);--okbg:light-dark(#e3f5ea,#12301f);--no:light-dark(#b3261e,#ff9d94);--nobg:light-dark(#fdeaea,#3a1816);--card:light-dark(#f5f8f6,#151d18)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--ok)}
+header{background:var(--sign);color:#fff;padding:14px 16px 20px}
+header a{color:#fff}
+.w{max-width:760px;margin:0 auto}
+header .back{display:inline-block;padding:8px 0;font-size:15px}
+h1{font-size:30px;line-height:1.15;margin:6px 0 8px;text-wrap:balance}
+header p{margin:0;max-width:60ch}
+main{padding:0 16px 32px}main.w{max-width:792px}
+section{padding:28px 0 4px;border-bottom:1px solid var(--line)}
+section:last-of-type{border:0}
+h2{font-size:23px;line-height:1.25;margin:0 0 10px;text-wrap:balance}
+h3{font-size:18px;margin:18px 0 6px}
+p{margin:0 0 12px}
+li{margin-bottom:8px}ul,ol{padding-left:22px;margin:0 0 16px}
+label{display:block;font-weight:650;margin:14px 0 4px}
+label small{display:block;font-weight:400;color:var(--mute);font-size:15px}
+select,input{font:inherit;width:100%;min-height:48px;padding:8px 10px;border:1px solid var(--mute);border-radius:8px;background:var(--bg);color:var(--ink)}
+:focus-visible{outline:3px solid #d97706;outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:end}
+@media(max-width:560px){.two{grid-template-columns:1fr}h1{font-size:26px}}
+.res{margin:20px 0 24px;padding:16px 18px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.res.da{background:var(--okbg);border-color:var(--ok)}.res.nu{background:var(--nobg);border-color:var(--no)}
+.res h3{margin:0 0 8px;font-size:20px}.res p:last-child,.res ul:last-child{margin-bottom:0}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 0 12px}dt{color:var(--mute)}dd{margin:0;font-weight:700}
+@media(max-width:560px){dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:8px}}
+button{font:inherit;cursor:pointer;min-height:48px;border-radius:8px;padding:10px 16px}
+.go{background:var(--sign);color:#fff;border:1px solid var(--sign);font-weight:700}
+.alt{background:var(--bg);color:var(--ink);border:1px solid var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 24px}
+.an{display:block;width:100%;text-align:left;margin:0 0 10px;background:var(--bg);color:var(--ink);border:1px solid var(--mute)}
+.an[disabled]{cursor:default;opacity:1}
+.an.ok{background:var(--okbg);border:2px solid var(--ok)}.an.bad{background:var(--nobg);border:2px solid var(--no)}
+.pr{color:var(--mute);font-size:15px}
+.ex{padding:12px 14px;background:var(--card);border-radius:8px;margin:0 0 14px}
+.q{font-size:20px;line-height:1.35;font-weight:700;margin:4px 0 14px}
+.fine{font-size:15px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="back" href="https://harta.live/">← Harta autostrăzilor</a>
+<h1>Permis suspendat: poți reduce perioada?</h1>
+<p>Calculează ultima zi de suspendare și termenul cererii, vezi actele și exersează testul. Gratuit, fără cont.</p>
+</div></header>
+<main class="w">
+
+<section id="calculator"><h2>Calculator</h2>
+<form id="f" onsubmit="return false">
+<label for="mo">De ce a fost suspendat permisul?</label><select id="mo"></select>
+<label for="ma">Ți s-au adăugat 30 de zile peste perioada obișnuită?<small>De exemplu, pentru o abatere nouă la mai puțin de 6 luni după ultima suspendare sau pentru că nu ai predat permisul la timp.</small></label>
+<select id="ma"><option value="0">Nu</option><option value="1">Da</option></select>
+<label for="su">Sunt mai multe suspendări adunate în același proces-verbal?</label>
+<select id="su"><option value="0">Nu, una singură</option><option value="1">Da, toate de câte 30 sau 60 de zile</option><option value="2">Da, iar cel puțin una e de 90 sau 120 de zile</option></select>
+<div class="two">
+<div><label for="zi">Zile de suspendare, în total<small>Verifică în acte.</small></label><select id="zi"></select></div>
+<div><label for="st">Prima zi de suspendare<small>Din proces-verbal, dovadă sau înștiințare.</small></label><input type="date" id="st"></div>
+</div>
+<div class="two">
+<div><label for="an">Aveai permisul de cel puțin un an când ai fost sancționat?</label><select id="an"><option value="1">Da</option><option value="0">Nu</option></select></div>
+<div><label for="pl">Ai plătit toate amenzile de circulație?</label><select id="pl"><option value="1">Da</option><option value="0">Nu încă</option></select></div>
+</div>
+</form>
+<div class="res" id="res" aria-live="polite"></div>
+<noscript><p>Calculatorul și testul au nevoie de JavaScript. Regulile și actele sunt mai jos.</p></noscript>
+</section>
+
+<section id="acte"><h2>Ce ai de făcut și ce acte îți trebuie</h2>
+<ol>
+<li><strong>Dă testul</strong> la orice serviciu de permise și înmatriculări din țară. Din 1 iulie 2026 nu se mai dă la Poliția Rutieră. Întreabă întâi de program și de programare. Ia actul de identitate și dovada primită în locul permisului.</li>
+<li><strong>Plătește amenzile</strong> de circulație datorate la primăria de domiciliu și cere dovada plății.</li>
+<li><strong>Depune cererea de reducere</strong> la poliția rutieră din județul în care ai fost sancționat, în primele două treimi ale suspendării. Atașează dovada plății și rezultatul testului.</li>
+<li><strong>Așteaptă răspunsul.</strong> Vine în scris, în cel mult 5 zile de la înregistrarea cererii. Nu conduce până nu ai confirmarea reducerii și dreptul de a conduce.</li>
+</ol>
+<p class="fine">Legea cere testul promovat, vechimea de un an și dovada plății. Celelalte acte pot diferi de la un județ la altul, așa că sună înainte la serviciul unde mergi.</p>
+<h3>Când nu se poate reduce</h3>
+<ul>
+<li>ai condus după ce ai băut alcool;</li>
+<li>ai depășit viteza cu mai mult de 70 km/h, nu ai oprit la calea ferată când era obligatoriu sau ai întors, ai mers înapoi ori pe contrasens pe autostradă sau drum expres;</li>
+<li>ai strâns din nou 15 puncte în 12 luni de la ultima suspendare;</li>
+<li>perioada a fost deja mărită potrivit legii;</li>
+<li>ai mai multe suspendări adunate, iar una dintre ele e de 90 sau 120 de zile.</li>
+</ul>
+<h3>Când testul e obligatoriu</h3>
+<p>Trebuie să treci testul înainte să expire suspendarea dacă ai condus după ce ai băut alcool. La fel, dacă ai provocat pagube într-un accident pentru că nu ai acordat prioritate, ai depășit greșit, ai trecut pe roșu sau ai mers pe contrasens. Regula se aplică și suspendării de 180 de zile după un dosar penal. Dacă nu îl treci la timp, suspendarea se prelungește automat cu 30 de zile.</p>
+</section>
+
+<section id="test"><h2>Test gratuit: 13 din 15</h2>
+<p>La testul real primești 15 întrebări și treci cu cel puțin 13 răspunsuri corecte. Aici ai 30 de întrebări scrise de noi, din lege. <strong>Nu sunt întrebările oficiale de la examen.</strong></p>
+<div id="t"></div>
+</section>
+
+<section id="surse"><h2>Surse și limite</h2>
+<p>Regulile au fost verificate pe 30 decembrie 2026, pe portalul legislativ al Ministerului Justiției:</p>
+<ul>
+<li><a href="https://legislatie.just.ro/Public/DetaliiDocument/316857" target="_blank" rel="noopener">Codul rutier, OUG nr. 195/2002</a>, art. 100–104, 106¹ și 106²;</li>
+<li><a href="https://legislatie.just.ro/Public/DetaliiDocumentAfis/285008" target="_blank" rel="noopener">Regulamentul de aplicare a Codului rutier</a>, art. 219 și 220¹;</li>
+<li><a href="https://vs.politiaromana.ro/ro/stiri/important-01-07-2026-test-verificare-a-cunoasterii-regulilor-de-circulatie" target="_blank" rel="noopener">Anunțul Poliției Vaslui</a> despre locul testului.</li>
+</ul>
+<p>Pagina este informativă. Nu este un site oficial și nu înlocuiește răspunsul poliției sau sfatul unui avocat. Ce alegi aici rămâne în browserul tău: nu trimitem și nu salvăm nimic.</p>
+<p><a href="https://harta.live/#legislatie">Vezi ce se schimbă în legislația rutieră</a></p>
+</section>
+</main>
+<script>
+const MOT=[
+['r30','Am trecut pe roșu',30],
+['r60','Am trecut pe roșu și am provocat un accident cu pagube',60,{ob:1}],
+['v50','Am depășit viteza cu 51–70 km/h',90],
+['v70','Am depășit viteza cu mai mult de 70 km/h',120,{nu:'Legea nu permite reducerea când depășești viteza cu mai mult de 70 km/h.'}],
+['p60','Nu am acordat prioritate unui pieton sau unui vehicul',60],
+['d60','Depășire neregulamentară',60],
+['pd90','Nu am acordat prioritate sau am depășit greșit și am provocat un accident cu pagube',90,{ob:1}],
+['s60','Am circulat pe contrasens, fără accident',60],
+['s90','Am circulat pe contrasens și am provocat un accident cu pagube',90,{ob:1,nu:'Perioada este deja mărită cu 30 de zile din cauza accidentului, iar o perioadă mărită nu se mai reduce.'}],
+['a90','Am condus după ce am băut alcool (contravenție)',90,{ob:1,nu:'Legea nu permite reducerea când ai condus după ce ai băut alcool.'}],
+['a120','Am condus după ce am băut alcool și am provocat un accident cu pagube',120,{ob:1,nu:'Legea nu permite reducerea când ai condus după ce ai băut alcool.'}],
+['pt30','Am strâns 15 puncte de penalizare',30],
+['pt60','Am strâns din nou 15 puncte în 12 luni de la ultima suspendare',60,{nu:'Legea nu permite reducerea când strângi din nou 15 puncte în 12 luni de la ultima suspendare.'}],
+['tel','Am folosit telefonul și am încălcat și altă regulă',30],
+['ag','Comportament agresiv la volan',30],
+['ag60','Comportament agresiv la volan și accident cu pagube',60],
+['pol','Nu am respectat semnalele polițistului',30],
+['col','Am depășit coloana oprită la semafor sau la calea ferată',30],
+['npr','Nu m-am prezentat la poliție după un accident cu pagube',30],
+['tmp','Am intrat pe un drum închis temporar sau într-o coloană oficială',60],
+['urg','Am circulat pe banda de urgență a autostrăzii',90],
+['def','Mașina avea defecte periculoase la frâne sau direcție',90],
+['gir','Am folosit girofar sau sirenă fără drept',90],
+['cf','Nu am oprit la calea ferată când era obligatoriu',120,{nu:'Legea nu permite reducerea pentru această abatere.'}],
+['aut','Am întors, am mers înapoi sau pe contrasens pe autostradă ori drum expres',120,{nu:'Legea nu permite reducerea pentru această abatere.',ac:1}],
+['pen','Suspendare după un dosar penal închis fără condamnare',180,{nu:'Reducerea se aplică doar suspendărilor pentru contravenții, nu celor dispuse după un dosar penal.',pen:1}]
+];
+const LUNI=['ianuarie','februarie','martie','aprilie','mai','iunie','iulie','august','septembrie','octombrie','noiembrie','decembrie'];
+const plus=(iso,n)=>{const d=new Date(iso+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+const ro=iso=>{const [y,m,d]=iso.split('-');return +d+' '+LUNI[m-1]+' '+y};
+// zile = durata totală; prima zi se numără. Termenul cererii = ultima zi din primele două treimi (art. 220^1 alin. 3).
+function calc(x){
+ const m=MOT.find(a=>a[0]===x.mo),o=m[3]||{},motive=[];
+ if(o.nu)motive.push(o.nu);
+ if(x.ma&&!['s90'].includes(x.mo))motive.push('Perioada a fost mărită cu 30 de zile, iar o perioadă mărită nu se mai reduce.');
+ if(x.su===2||(x.su===1&&m[2]>=90&&!o.nu))motive.push('Sunt mai multe suspendări adunate, iar cel puțin una e de 90 sau 120 de zile.');
+ if(!x.an)motive.push('Aveai permisul de mai puțin de un an când ai fost sancționat.');
+ const r=Math.floor(x.zi/3),out={poate:!motive.length,motive,ob:!!o.ob,pen:!!o.pen,ac:!!o.ac,plata:!x.pl,red:r};
+ if(x.st){out.fin=plus(x.st,x.zi-1);out.termen=plus(x.st,x.zi-r-1);out.finRed=plus(x.st,x.zi-r-1)}
+ return out}
+if(typeof document!=='undefined'){
+const $=i=>document.getElementById(i);
+$('mo').innerHTML=MOT.map(m=>`<option value="${m[0]}">${m[1]} (${m[2]} de zile)</option>`).join('');
+$('zi').innerHTML=Array.from({length:12},(_,i)=>(i+1)*30).map(n=>`<option value="${n}">${n} de zile</option>`).join('');
+const now=new Date();$('st').value=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+const today=$('st').value;
+const auto=()=>{const m=MOT.find(a=>a[0]===$('mo').value);$('zi').value=m[2]+(+$('ma').value?30:0)};
+function draw(){
+ const x={mo:$('mo').value,ma:+$('ma').value,su:+$('su').value,zi:+$('zi').value,st:$('st').value,an:+$('an').value,pl:+$('pl').value},r=calc(x),e=$('res');
+ let h='';e.className='res '+(r.poate?'da':'nu');
+ if(r.poate){h+=`<h3>Poți cere reducerea cu ${r.red} ${r.red<20?"zile":"de zile"}</h3>`;
+  if(x.st){h+=`<dl><dt>Fără reducere, ultima zi este</dt><dd>${ro(r.fin)}</dd><dt>Cu reducere, ultima zi este</dt><dd>${ro(r.finRed)}</dd><dt>Depui cererea cel târziu pe</dt><dd>${ro(r.termen)}</dd></dl>`;
+   if(r.termen<today)h+='<p><strong>Termenul pentru cerere a trecut.</strong> Verifică prima zi de suspendare din acte.</p>';
+   else h+='<p>Dă testul și depune cererea din timp: răspunsul poate dura până la 5 zile.</p>'}
+  else h+='<p>Alege prima zi de suspendare ca să vezi datele.</p>';
+  if(r.plata)h+='<p><strong>Plătește întâi amenzile de circulație.</strong> Fără dovada plății, cererea nu îndeplinește condițiile.</p>'}
+ else{h+='<h3>Din ce ai ales, perioada nu se poate reduce</h3><ul>'+r.motive.map(t=>`<li>${t}</li>`).join('')+'</ul>';
+  if(x.st)h+=`<p>Ultima zi de suspendare este <strong>${ro(r.fin)}</strong>.</p>`}
+ if(r.ob)h+=`<p><strong>Testul este obligatoriu pentru tine.</strong> Treci-l ${x.st?'până pe '+ro(r.fin):'înainte să expire suspendarea'}, altfel perioada se prelungește cu 30 de zile.</p>`;
+ if(r.ac)h+='<p>Dacă ai provocat și un accident cu pagube, perioada crește cu 30 de zile. Pentru contrasens cu accident, testul devine obligatoriu.</p>';
+ if(r.pen)h+='<p>La suspendarea de 180 de zile, testul este obligatoriu. După un accident cu răniți, durata poate fi alta: folosește numărul de zile din dispoziția poliției și întreabă acolo dacă trebuie să dai testul.</p>';
+ e.innerHTML=h}
+$('mo').addEventListener('change',()=>{auto();draw()});$('ma').addEventListener('change',()=>{auto();draw()});
+for(const i of ['su','zi','st','an','pl'])$(i).addEventListener('change',draw);
+auto();draw();
+}
+// Întrebări proprii, scrise din textul legii. [întrebare, [corect, greșit, greșit], explicație, articol]
+const Q=[
+['Ce viteză maximă ai voie în localitate, dacă niciun indicator nu spune altceva?',['50 km/h','60 km/h','40 km/h'],'Limita generală în localități este de 50 km/h.','Codul rutier, art. 49 alin. (1)'],
+['Conduci un autoturism pe un drum expres, fără alte restricții. Ce viteză maximă ai voie?',['120 km/h','130 km/h','100 km/h'],'Pe drumurile expres limita este de 120 km/h, iar pe autostrăzi de 130 km/h.','Codul rutier, art. 50 alin. (1)'],
+['Conduci un autoturism pe un drum național european, în afara localității. Ce viteză maximă ai voie?',['100 km/h','90 km/h','110 km/h'],'Pe drumurile naționale europene (E) limita este de 100 km/h. Pe celelalte drumuri, în afara autostrăzilor și drumurilor expres, este de 90 km/h.','Codul rutier, art. 50 alin. (1)'],
+['Ai permisul de șase luni și conduci un autoturism pe autostradă. Ce viteză maximă ai voie?',['110 km/h','130 km/h','100 km/h'],'În afara localităților, cu mai puțin de un an de practică, limita scade cu 20 km/h: 130 − 20 = 110 km/h.','Codul rutier, art. 50 alin. (4)'],
+['Vrei să intri într-un sens giratoriu semnalizat. Cine are prioritate?',['Vehiculele care circulă deja în sensul giratoriu','Vehiculele care intră din dreapta','Vehiculul care ajunge primul'],'Cine circulă în interiorul sensului giratoriu are prioritate față de cine urmează să intre.','Codul rutier, art. 57 alin. (4)'],
+['La o intersecție nedirijată, un tramvai vine din stânga ta și merge înainte. Cine trece primul?',['Tramvaiul','Tu, pentru că vii din dreapta lui','Cel care a semnalizat primul'],'În intersecțiile nedirijate, vehiculele pe șine au prioritate. O pierd când virează la stânga sau când semnele stabilesc altceva.','Codul rutier, art. 59 alin. (1)'],
+['Semaforul este roșu, dar lângă el clipește o săgeată verde spre dreapta. Ce faci dacă vrei să mergi la dreapta?',['Poți merge, dar lași să treacă vehiculele și pietonii care au drept de trecere','Aștepți mereu culoarea verde','Mergi fără să acorzi prioritate'],'Săgeata verde intermitentă îți permite să continui în direcția ei, cu condiția să acorzi prioritate.','Codul rutier, art. 59 alin. (4)'],
+['Semaforul trece de la verde la galben când te apropii de intersecție. Ce faci?',['Oprești, dacă o poți face în siguranță','Accelerezi ca să treci','Treci mereu, galbenul e doar un avertisment'],'Nu treci de linia de oprire decât dacă ești atât de aproape încât nu mai poți opri în siguranță.','Regulament, art. 53 alin. (1)'],
+['Ce înseamnă semnalul galben intermitent?',['Poți trece cu viteză redusă, respectând semnele și regulile din acel loc','Trebuie să oprești până se face verde','Ai prioritate față de toate vehiculele'],'Trecerea este permisă, dar cu viteză redusă și cu respectarea semnelor și a regulilor de prioritate.','Regulament, art. 53 alin. (2)'],
+['La semafor sunt aprinse în același timp roșu și galben. Ce înseamnă?',['Urmează verdele, dar încă nu ai voie să treci','Poți porni imediat','Semaforul este defect'],'Roșul interzice trecerea. Aprins împreună cu galbenul, anunță că urmează culoarea verde.','Regulament, art. 52 alin. (1) și (3)'],
+['Aștepți la calea ferată și barierele încep să se ridice. Ce faci?',['Rămâi oprit cât timp barierele se ridică','Pornești imediat ce ai loc','Treci cu cel mult 5 km/h'],'Trebuie să stai pe loc când barierele sunt coborâte, coboară sau se ridică.','Regulament, art. 138 alin. (1)'],
+['Ai voie să depășești un vehicul pe o trecere de pietoni marcată și semnalizată?',['Nu','Da, dacă nu este niciun pieton','Da, cu cel mult 30 km/h'],'Depășirea pe trecerile pentru pietoni semnalizate prin indicatoare și marcaje este interzisă, chiar dacă trecerea este goală.','Regulament, art. 120 alin. (1) lit. e)'],
+['Cu cât înainte de trecerea la nivel cu calea ferată nu mai ai voie să depășești?',['Cu mai puțin de 50 m','Cu mai puțin de 25 m','Cu mai puțin de 10 m'],'Depășirea este interzisă pe trecerea la nivel cu calea ferată curentă și la mai puțin de 50 m înainte de ea.','Regulament, art. 120 alin. (1) lit. f)'],
+['Într-o curbă vezi drumul pe mai puțin de 50 m. Ai voie să depășești?',['Nu','Da, dacă linia este discontinuă','Da, dacă semnalizezi din timp'],'Depășirea este interzisă în curbe și în orice alt loc unde vizibilitatea este sub 50 m.','Regulament, art. 120 alin. (1) lit. c)'],
+['Cu ce viteză maximă treci printr-o intersecție nedirijată din localitate?',['30 km/h','50 km/h','40 km/h'],'La trecerea prin intersecții nedirijate, viteza maximă este de 30 km/h în localități și de 50 km/h în afara lor.','Regulament, art. 123 lit. a)'],
+['În afara localității, drumul este acoperit cu polei. Ce viteză maximă ai voie?',['50 km/h','70 km/h','90 km/h'],'Pe polei, gheață sau zăpadă bătătorită, limita este de 30 km/h în localități și de 50 km/h în afara lor.','Regulament, art. 123 lit. e)'],
+['La ce distanță minimă de o trecere de pietoni ai voie să oprești?',['25 m','10 m','15 m'],'Oprirea este interzisă pe trecere și la mai puțin de 25 m înainte și după ea.','Regulament, art. 142 lit. e)'],
+['Ai voie să oprești cu mașina personală la 15 m după o stație de autobuz?',['Nu, trebuie să fie cel puțin 25 m','Da, sunt de ajuns 10 m','Da, dacă nu vine autobuzul'],'Oprirea este interzisă în stații și la mai puțin de 25 m înainte și după ele.','Regulament, art. 142 lit. g)'],
+['Pe ce distanță maximă ai voie să mergi cu spatele, acolo unde manevra este permisă?',['50 m','100 m','25 m'],'Mersul înapoi pe o distanță mai mare de 50 m este interzis.','Regulament, art. 128 alin. (1) lit. b)'],
+['Ai voie să întorci pe un drum cu sens unic?',['Nu','Da, dacă drumul este liber','Da, dacă drumul are cel puțin două benzi'],'Întoarcerea vehiculului este interzisă pe drumurile cu sens unic.','Regulament, art. 126 lit. d)'],
+['Noaptea, un vehicul vine din sens opus. De la ce distanță, cel puțin, treci de pe faza lungă pe faza scurtă?',['200 m','100 m','50 m'],'De la cel puțin 200 m folosești luminile de întâlnire (faza scurtă) și reduci viteza.','Regulament, art. 114 alin. (2)'],
+['Ce lumini folosești când conduci printr-un tunel?',['Luminile de întâlnire (faza scurtă)','Doar luminile de poziție','Luminile de avarie'],'În tunel, luminile de întâlnire sunt obligatorii.','Regulament, art. 114 alin. (7)'],
+['Mașina ți se oprește din cauza unei defecțiuni, pe carosabil. Ce lumini pornești?',['Luminile de avarie','Luminile de drum (faza lungă)','Luminile de ceață'],'Luminile de avarie se folosesc când vehiculul este imobilizat involuntar pe partea carosabilă.','Regulament, art. 114 alin. (5)'],
+['Cu cât înainte de o intersecție cu benzi marcate trebuie să fii pe banda potrivită?',['Cu cel puțin 50 m','Cu cel puțin 20 m','Poți schimba banda până la linia de oprire'],'Te încadrezi pe banda pentru direcția dorită cu cel puțin 50 m înainte de intersecție.','Regulament, art. 107 alin. (1)'],
+['Un tramvai este oprit într-o stație fără refugiu pentru pietoni. Ce faci?',['Oprești în spatele lui și aștepți să închidă ușile și să treacă pietonii','Îl depășești încet pe dreapta','Claxonezi și treci'],'Pornești abia după ce ușile s-au închis și te-ai asigurat că pietonii care traversează nu sunt în pericol.','Regulament, art. 107 alin. (4)'],
+['Un copil are 130 cm. Cum îl transporți în autoturismul personal?',['Într-un dispozitiv de fixare pentru copii potrivit','Doar cu centura pentru adulți','În brațele unui adult'],'Până la 135 cm, copilul trebuie fixat într-un scaun sau alt dispozitiv omologat pentru copii. Legea prevede puține excepții, de exemplu pe motive medicale.','Regulament, art. 97 alin. (1)'],
+['Conduci cu telefonul în mână, fără altă abatere. Câte puncte de penalizare primești?',['4 puncte','2 puncte','6 puncte'],'Folosirea telefonului în mers, fără dispozitiv „mâini libere”, aduce 4 puncte de penalizare, pe lângă amendă.','Codul rutier, art. 108 alin. (1) lit. c)'],
+['Pe cât timp ți se suspendă permisul dacă treci pe roșu, fără accident?',['30 de zile','60 de zile','90 de zile'],'Nerespectarea culorii roșii aduce 30 de zile de suspendare. Dacă produci și pagube, sunt 60 de zile.','Codul rutier, art. 100 alin. (3) lit. d)'],
+['Nu acorzi prioritate unui pieton care traversează regulamentar, pe sensul tău de mers. Pe cât timp ți se suspendă permisul?',['60 de zile','30 de zile','Primești doar puncte de penalizare'],'Abaterea se sancționează cu amendă și cu suspendarea dreptului de a conduce pentru 60 de zile.','Codul rutier, art. 101 alin. (3) lit. e)'],
+['După cât timp se anulează, de regulă, punctele de penalizare?',['După 6 luni de la constatarea abaterii','După 12 luni','După 3 luni'],'Punctele se anulează la 6 luni de la data constatării contravenției. Termenul se poate suspenda dacă ai contestat procesul-verbal.','Codul rutier, art. 103 alin. (4)']
+];
+const amesteca=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+if(typeof document!=='undefined'){
+const T=document.getElementById('t');let set=[],k=0,ok=0,gres=[];
+const start=(lista)=>{set=amesteca(lista);k=0;ok=0;gres=[];arata(true)};
+const intro=()=>{T.innerHTML='<div class="row"><button class="go" id="s15">Începe testul cu 15 întrebări</button><button class="alt" id="s30">Exersează toate cele 30</button></div>';
+ document.getElementById('s15').onclick=()=>start(amesteca(Q).slice(0,15));document.getElementById('s30').onclick=()=>start(Q)};
+function arata(focus){const q=set[k],v=amesteca(q[1]);
+ T.innerHTML=`<p class="pr">Întrebarea ${k+1} din ${set.length} · ${ok} corecte</p><p class="q" id="qt" tabindex="-1">${q[0]}</p><div role="group" aria-labelledby="qt">${v.map((x,i)=>`<button class="an" data-i="${i}">${x}</button>`).join('')}</div><div id="fb" aria-live="polite"></div>`;
+ T.querySelectorAll('.an').forEach(b=>b.onclick=()=>{const ales=v[+b.dataset.i],bun=ales===q[1][0];if(bun)ok++;else gres.push(q);
+  T.querySelectorAll('.an').forEach(c=>{c.disabled=true;if(v[+c.dataset.i]===q[1][0]){c.classList.add('ok');c.textContent='✓ '+c.textContent}else if(c===b){c.classList.add('bad');c.textContent='✗ '+c.textContent}});
+  document.getElementById('fb').innerHTML=`<div class="ex"><strong>${bun?'Corect.':'Greșit.'}</strong> ${q[2]}<br><span class="fine">${q[3]}</span></div><div class="row"><button class="go" id="nx">${k+1<set.length?'Întrebarea următoare':'Vezi rezultatul'}</button></div>`;
+  const n=document.getElementById('nx');n.onclick=()=>{k++;k<set.length?arata(true):final()};n.focus({preventScroll:true});n.scrollIntoView({block:'nearest'})});
+ if(focus)document.getElementById('qt').focus({preventScroll:true});
+ const y=T.getBoundingClientRect().top;if(y<0)T.scrollIntoView({block:'start'})}
+function final(){const t15=set.length===15;
+ T.innerHTML=`<div class="res ${t15?(ok>=13?'da':'nu'):''}"><h3 id="rz" tabindex="-1">${ok} din ${set.length} corecte</h3><p>${t15?(ok>=13?'Ai trece testul: pragul este de 13.':'Nu ajunge încă: ai nevoie de cel puțin 13.'):'Ai parcurs toate întrebările.'}</p>${gres.length?'<p><strong>De recitit:</strong></p><ul>'+gres.map(q=>`<li>${q[0]} <strong>${q[1][0]}</strong><br><span class="fine">${q[3]}</span></li>`).join('')+'</ul>':''}</div><div class="row"><button class="go" id="ag">Alt test cu 15 întrebări</button>${gres.length?'<button class="alt" id="gr">Repetă doar greșelile</button>':''}</div>`;
+ document.getElementById('ag').onclick=()=>start(amesteca(Q).slice(0,15));const g=document.getElementById('gr');if(g){const l=gres;g.onclick=()=>start(l)}
+ document.getElementById('rz').focus({preventScroll:true});T.scrollIntoView({block:'start'})}
+intro();
+}
+
+</script>
+</body>
+</html>
