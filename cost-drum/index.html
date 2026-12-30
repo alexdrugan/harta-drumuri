@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cât costă drumul: carburant, rovinietă și viniete 2027</title>
+<meta name="description" content="Calculează costul drumului cu mașina din România spre Budapesta, Viena, Sofia, Chișinău și alte orașe: carburant, rovinietă, viniete și taxe de pod.">
+<link rel="canonical" href="https://harta.live/cost-drum/">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141618);--ink:light-dark(#17191b,#f1f2f0);--mute:light-dark(#565b60,#adb3b7);--line:light-dark(#d9dcde,#363b3f);--soft:light-dark(#f3f4f4,#1e2124);--ok:light-dark(#0b6b3a,#6fdd9f);--okbg:light-dark(#e2f5e9,#143322);--no:light-dark(#b3261e,#ffa79f);--nobg:light-dark(#fdeaea,#3d1a18);--y:#ffd23f;--k:#1b1d1f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+.in{max-width:1120px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.hero{background:var(--y);color:var(--k)}
+.hero :focus-visible{outline-color:var(--k)}
+nav{display:flex;justify-content:space-between;gap:12px;font-size:15px;font-weight:600}
+nav a{display:inline-flex;align-items:center;min-height:48px;text-decoration:none}nav a:hover{text-decoration:underline}
+nav span{display:flex;gap:20px}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 56px;align-items:center;padding:32px 0 56px}
+h1{font-size:clamp(33px,4.6vw,52px);line-height:1.05;letter-spacing:-.025em;font-weight:800;margin:0 0 14px;text-wrap:balance}
+.lead{font-size:18px;margin:0 0 18px;max-width:36ch}
+.sec{display:inline-flex;align-items:center;min-height:48px;font-weight:700}
+.road{background:var(--k);color:#fff;border-radius:20px;padding:26px 28px 28px;box-shadow:0 18px 40px -18px #0009}
+.road :focus-visible{outline-color:var(--y)}
+.lane{display:flex;gap:6px;margin:0 0 22px}
+.lane i{flex:1;height:7px;border-radius:2px;background:#ffffff73}
+.lane i.now{background:#fff}.lane i.y{background:#4fd08a}.lane i.n{background:#ff7b70}
+.big{font-size:clamp(27px,3vw,36px);line-height:1.12;letter-spacing:-.02em;font-weight:800;margin:0 0 8px;text-wrap:balance}
+.road p{margin:0 0 20px;color:#d3d7d9}.road .big{color:#fff;margin-bottom:8px}
+button{font:inherit;cursor:pointer;min-height:52px;border-radius:12px;padding:12px 18px;transition:background .15s}
+.go{background:var(--y);color:var(--k);border:0;font-weight:800;font-size:19px;width:100%;min-height:60px}
+.go:hover{background:#ffe07a}
+.alt{background:none;color:#fff;border:1.5px solid #ffffff80;width:100%;font-weight:600}.alt:hover{background:#ffffff1a}
+.row{display:grid;gap:10px}
+.road .pr{font-size:15px;margin:0 0 8px;display:flex;justify-content:space-between}
+.road .q{font-size:22px;line-height:1.28;font-weight:750;margin:0 0 16px;color:#fff;outline:0}
+.an{text-wrap:pretty;display:block;width:100%;text-align:left;margin:0 0 10px;background:#2b2e31;color:#fff;border:1.5px solid #6d7378}
+.an:not([disabled]):hover{background:#3a3e42;border-color:#fff}
+.an[disabled]{cursor:default;opacity:1;color:#c3c8cb}
+.an.ok{background:#12402a;border-color:#4fd08a;color:#fff}.an.bad{background:#4d1f1b;border-color:#ff7b70;color:#fff}
+.ex{margin:4px 0 16px;color:#fff}.road .fine,.road .art{color:#bcc2c5;font-size:15px}
+.rec{padding-left:20px;margin:0 0 18px}.rec li{margin-bottom:10px}
+.band{padding:56px 0}.soft{background:var(--soft)}
+h2{font-size:clamp(27px,3.4vw,38px);line-height:1.1;letter-spacing:-.02em;font-weight:800;margin:0 0 10px;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;margin:0 0 8px}
+.band>.in>p{max-width:65ch;margin:0 0 24px}
+.calc{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:32px 48px;align-items:start}
+label{display:block;font-weight:650;margin:0 0 6px;line-height:1.35}
+label small{display:block;font-weight:400;color:var(--mute);font-size:15px}
+.fd{margin-bottom:20px}
+select,input{font:inherit;width:100%;min-height:52px;padding:10px 12px;border:1.5px solid var(--mute);border-radius:12px;background:var(--bg);color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:end}
+.res{position:sticky;top:20px;padding:24px;border-radius:20px;background:var(--okbg)}
+.res.nu{background:var(--nobg)}
+.res h3{font-size:25px;line-height:1.15;letter-spacing:-.01em;margin:0 0 16px;color:var(--ok)}.res.nu h3{color:var(--no)}
+.res p{margin:0 0 12px}.res>:last-child{margin-bottom:0}.res ul{padding-left:20px;margin:0 0 14px}
+.bar{display:flex;gap:4px;margin:0 0 18px;font-size:15px;font-weight:700}
+.bar span{flex:2;background:var(--ok);color:var(--bg);border-radius:8px;padding:8px 10px}
+.bar span+span{flex:1;background:none;color:var(--ok);border:2px dashed var(--ok);padding:6px 8px;white-space:nowrap}
+dl{margin:0 0 16px}dl div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 16px;padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}dt{color:var(--ink)}dd{margin:0;font-weight:800}
+.steps{list-style:none;counter-reset:p;padding:0;margin:28px 0 20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.steps li{counter-increment:p;border-top:4px solid var(--y);padding-top:14px}
+.steps li::before{content:counter(p);display:block;font-size:34px;line-height:1;font-weight:800;margin-bottom:10px}
+.steps strong{display:block;font-size:19px;line-height:1.25;margin-bottom:6px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:32px 56px;margin-top:44px}
+.duo ul,.src ul{padding-left:20px;margin:0}li{margin-bottom:8px}.duo p{margin:0}
+.fine{font-size:15px;color:var(--mute)}.src{font-size:16px}.src p{max-width:75ch;margin:0 0 12px}.src ul{margin-bottom:16px}
+.run .intro{display:none}.run .top{grid-template-columns:minmax(0,720px);justify-content:center}
+@media(max-width:860px){.top,.calc,.duo{grid-template-columns:minmax(0,1fr)}.top{padding:10px 0 32px;gap:18px}.lead{font-size:17px;margin:0;max-width:none}h1{margin-bottom:8px}.intro .sec{display:none}.steps{grid-template-columns:1fr 1fr}.res{position:static}.band{padding:40px 0}.road{padding:20px 20px 22px}.lane{gap:4px;margin-bottom:18px}.run .top{padding-top:0}}
+@media(max-width:540px){.steps,.two{grid-template-columns:minmax(0,1fr)}nav .x{display:none}}
+.top{align-items:start}.lead{margin-bottom:22px}.top .fd{margin-bottom:14px}.top select,.top input{background:#fff;color:var(--k);border-color:var(--k);color-scheme:light}
+.road{position:sticky;top:20px}.road .ru{margin:0 0 6px;color:#fff;font-weight:650}.tot{font-size:clamp(44px,6vw,68px);line-height:1;letter-spacing:-.03em;font-weight:800;color:var(--y)!important;margin:0 0 8px!important;font-variant-numeric:tabular-nums}
+.road dl{margin:0}.road dl div{flex-wrap:nowrap;border-color:#ffffff40}.road dl div:last-child{border:0;padding-bottom:0}.road dt{color:#fff}.road dt small{display:block;color:#bcc2c5;font-size:15px}.road dt a{display:inline-block;padding:4px 0}.road dd{white-space:nowrap}
+#tb{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:28px 32px;margin:0 0 24px}.tr{border-top:4px solid var(--y);padding-top:12px}.tr ul{list-style:none;padding:0;margin:0}.tr li{display:flex;justify-content:space-between;margin:0;padding:6px 0;border-bottom:1px solid var(--line)}
+.how{padding-left:20px;margin:16px 0 0;max-width:75ch}[hidden]{display:none!important}
+@media(max-width:860px){.road{position:static}}@media(max-width:540px){.top .two{grid-template-columns:1fr 1fr;gap:0 12px}.top label{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="in">
+<nav aria-label="Navigare"><a href="https://harta.live/">← Harta drumurilor</a><span class="x"><a href="#tarife">Tarife</a><a href="#surse">Surse</a></span></nav>
+<div class="top">
+<div><h1>Cât costă drumul</h1>
+<p class="lead">Carburant, rovinietă, viniete și taxe de pod, într-un singur total.</p>
+<form id="f" onsubmit="return false">
+<div class="two">
+<div class="fd"><label for="de">Pleci din</label><select id="de"></select></div>
+<div class="fd"><label for="la">Ajungi la</label><select id="la"></select></div>
+<div class="fd"><label for="dr">Drum</label><select id="dr"><option value="1">Dus-întors</option><option value="0">Doar dus</option></select></div>
+<div class="fd" id="zb"><label for="zi">Câte zile, cu tot cu drumul</label><input id="zi" type="number" inputmode="numeric" min="1" max="60" value="7"></div>
+<div class="fd"><label for="co">Consum (litri la 100 km)</label><input id="co" type="text" inputmode="decimal" value="7"></div>
+<div class="fd"><label for="ca">Carburant</label><select id="ca"><option value="8.95">Benzină</option><option value="10.17">Motorină</option></select></div>
+<div class="fd"><label for="pr">Preț pe litru (lei)</label><input id="pr" type="text" inputmode="decimal" value="8,95"></div>
+<div class="fd"><label for="no">Rovinietă, după normă</label><select id="no"><option value="6">Euro 6 sau 7</option><option value="4">Euro 4 sau 5</option><option value="0">Euro 0–3</option><option value="x">Am deja</option></select></div>
+</div></form></div>
+<div class="road" id="res" aria-live="polite"><noscript><p>Calculatorul are nevoie de JavaScript.</p></noscript></div>
+</div></div></div>
+<main>
+<section class="band" id="tarife"><div class="in"><h2>Tarife pentru autoturisme</h2>
+<p>Pentru mașini de până la 3,5 tone. La Austria și Ungaria sunt prețurile care se aplică de la 1 ianuarie 2027.</p>
+<div id="tb"></div>
+<p class="fine">Rovinieta: tarifele în vigoare din 1 octombrie 2026. Ministerul Transporturilor a propus o creștere de circa 6%, dar la 25 decembrie 2026 ordinul nu era aprobat.</p></div></section>
+<section class="band soft"><div class="in"><h2>Cum calculăm</h2>
+<ul class="how">
+<li>Distanța este cea rutieră dintre centrele orașelor, prin punctul de trecere a frontierei afișat. Uneori există o rută mai scurtă prin Serbia, prin Ucraina sau cu feribotul, pe care nu o calculăm.</li>
+<li>Alegem cea mai ieftină combinație de viniete. Presupunem că traversezi fiecare țară de tranzit într-o singură zi la dus și una la întors. În țara de destinație, vinieta acoperă tot sejurul.</li>
+<li>Tot carburantul e socotit la prețul din formular, deși în alte țări poate fi diferit.</li>
+<li>Nu sunt incluse parcările și taxele speciale, cum ar fi tunelurile din Austria. Mașinile electrice au tarife diferite și nu sunt în calcul.</li>
+<li>Pentru Serbia, Croația, Grecia și Italia nu calculăm încă: acolo taxele depind de drumul parcurs.</li>
+</ul></div></section>
+<section class="band src" id="surse"><div class="in"><h2>Surse și limite</h2>
+<p>Tarife verificate pe 30 decembrie 2026:</p><ul>
+<li><a href="https://alba24.ro/cat-costa-rovinieta-in-2027-noile-tarife-propuse-de-ministerul-transporturilor-in-functie-de-norma-de-poluare-ce-se-schimba-1174532.html" target="_blank" rel="noopener">Rovinieta: tarife actuale și propuse (Alba24)</a></li>
+<li><a href="https://nemzetiutdij.hu/hu/e-matrica-arak" target="_blank" rel="noopener">Ungaria: operatorul oficial</a></li>
+<li><a href="https://www.oeamtc.at/thema/maut-vignette/die-digitale-vignette-in-oesterreich-25765729" target="_blank" rel="noopener">Austria: clubul auto ÖAMTC</a></li>
+<li><a href="https://eznamka.sk/en/evignettes/types-and-prices" target="_blank" rel="noopener">Slovacia: operatorul oficial</a></li>
+<li><a href="https://edalnice.gov.cz/en/price-list" target="_blank" rel="noopener">Cehia: magazinul oficial</a></li>
+<li><a href="https://www.amzs.si/na-poti/mednarodni-dokumenti-in-vinjete/vinjete-za-avtoceste" target="_blank" rel="noopener">Slovenia: clubul auto AMZS</a></li>
+<li><a href="https://tollpass.bg/en/toll-rates/electronic-vignettes-prices/" target="_blank" rel="noopener">Bulgaria: TollPass</a></li>
+<li><a href="https://autovig.eu/ro/vinieta-moldova/" target="_blank" rel="noopener">Republica Moldova: Autovig</a></li>
+<li><a href="https://dunare.ro/poduri-si-taxe-bulgaria/" target="_blank" rel="noopener">Podurile Giurgiu–Ruse și Calafat–Vidin</a></li>
+<li><a href="https://pretcarburant.ro/blog/pret-benzina-30-12-2026" target="_blank" rel="noopener">Prețul mediu al carburanților, 30 decembrie 2026</a></li>
+<li><a href="https://www.cursbnr.ro/arhiva-curs-bnr-2026-12-29" target="_blank" rel="noopener">Cursul BNR din 29 decembrie 2026</a></li></ul>
+<p>Distanțe: <a href="https://project-osrm.org/" target="_blank" rel="noopener">OSRM</a>, cu date © contribuitorii <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.</p>
+<p>Calcul orientativ. Verifică tariful pe site-ul oficial înainte să plătești. Ce alegi aici rămâne în browserul tău.</p>
+</div></section>
+</main>
+<script>
+const DIST={"București":{"Arad":[561,"",0],"Bacău":[309,"",0],"Baia Mare":[586,"",0],"Brașov":[185,"",0],"Cluj-Napoca":[436,"",0],"Constanța":[227,"",0],"Craiova":[232,"",0],"Galați":[242,"",0],"Iași":[435,"",0],"Oradea":[584,"",0],"Pitești":[119,"",0],"Ploiești":[77,"",0],"Sibiu":[267,"",0],"Suceava":[454,"",0],"Târgu Mureș":[356,"",0],"Timișoara":[530,"",0],"Budapesta":[820,"Nădlac",["HU"]],"Viena":[1056,"Nădlac",["HU","AT"]],"Bratislava":[1014,"Nădlac",["HU","SK"]],"Praga":[1338,"Nădlac",["HU","SK","CZ"]],"München":[1465,"Nădlac",["HU","AT"]],"Ljubljana":[1270,"Nădlac",["HU","SI"]],"Sofia":[383,"Giurgiu–Ruse",["BG"]],"Varna":[265,"Giurgiu–Ruse",["BG"]],"Chișinău":[453,"Albița",["MD"]]},"Arad":{"București":[564,"",0],"Bacău":[622,"",0],"Baia Mare":[300,"",0],"Brașov":[446,"",0],"Cluj-Napoca":[349,"",0],"Constanța":[805,"",0],"Craiova":[373,"",0],"Galați":[820,"",0],"Iași":[695,"",0],"Oradea":[115,"",0],"Pitești":[451,"",0],"Ploiești":[553,"",0],"Sibiu":[301,"",0],"Suceava":[650,"",0],"Târgu Mureș":[383,"",0],"Timișoara":[59,"",0],"Budapesta":[266,"Nădlac",["HU"]],"Viena":[501,"Nădlac",["HU","AT"]],"Bratislava":[460,"Nădlac",["HU","SK"]],"Praga":[784,"Nădlac",["HU","SK","CZ"]],"München":[911,"Nădlac",["HU","AT"]],"Ljubljana":[716,"Nădlac",["HU","SI"]],"Sofia":[578,"Calafat–Vidin",["BG"]],"Varna":[823,"Giurgiu–Ruse",["BG"]],"Chișinău":[833,"Albița",["MD"]]},"Bacău":{"București":[310,"",0],"Arad":[629,"",0],"Baia Mare":[420,"",0],"Brașov":[181,"",0],"Cluj-Napoca":[358,"",0],"Constanța":[423,"",0],"Craiova":[535,"",0],"Galați":[196,"",0],"Iași":[134,"",0],"Oradea":[507,"",0],"Pitești":[422,"",0],"Ploiești":[278,"",0],"Sibiu":[318,"",0],"Suceava":[153,"",0],"Târgu Mureș":[261,"",0],"Timișoara":[597,"",0],"Budapesta":[888,"Nădlac",["HU"]],"Viena":[1123,"Nădlac",["HU","AT"]],"Bratislava":[1082,"Nădlac",["HU","SK"]],"Praga":[1406,"Nădlac",["HU","SK","CZ"]],"München":[1533,"Nădlac",["HU","AT"]],"Ljubljana":[1338,"Nădlac",["HU","SI"]],"Sofia":[707,"Giurgiu–Ruse",["BG"]],"Varna":[589,"Giurgiu–Ruse",["BG"]],"Chișinău":[222,"Albița",["MD"]]},"Baia Mare":{"București":[577,"",0],"Arad":[301,"",0],"Bacău":[419,"",0],"Brașov":[412,"",0],"Cluj-Napoca":[146,"",0],"Constanța":[818,"",0],"Craiova":[597,"",0],"Galați":[833,"",0],"Iași":[413,"",0],"Oradea":[188,"",0],"Pitești":[464,"",0],"Ploiești":[526,"",0],"Sibiu":[314,"",0],"Suceava":[294,"",0],"Târgu Mureș":[252,"",0],"Timișoara":[456,"",0],"Budapesta":[389,"Petea",["HU"]],"Viena":[629,"Petea",["HU","AT"]],"Bratislava":[588,"Petea",["HU","SK"]],"Praga":[912,"Petea",["HU","SK","CZ"]],"München":[1039,"Petea",["HU","AT"]],"Ljubljana":[847,"Petea",["HU","SI"]],"Sofia":[902,"Calafat–Vidin",["BG"]],"Varna":[836,"Giurgiu–Ruse",["BG"]],"Chișinău":[553,"Sculeni",["MD"]]},"Brașov":{"București":[184,"",0],"Arad":[444,"",0],"Bacău":[181,"",0],"Baia Mare":[418,"",0],"Cluj-Napoca":[269,"",0],"Constanța":[402,"",0],"Craiova":[273,"",0],"Galați":[315,"",0],"Iași":[324,"",0],"Oradea":[417,"",0],"Pitești":[139,"",0],"Ploiești":[112,"",0],"Sibiu":[145,"",0],"Suceava":[343,"",0],"Târgu Mureș":[171,"",0],"Timișoara":[413,"",0],"Budapesta":[703,"Nădlac",["HU"]],"Viena":[939,"Nădlac",["HU","AT"]],"Bratislava":[897,"Nădlac",["HU","SK"]],"Praga":[1221,"Nădlac",["HU","SK","CZ"]],"München":[1349,"Nădlac",["HU","AT"]],"Ljubljana":[1153,"Nădlac",["HU","SI"]],"Sofia":[581,"Giurgiu–Ruse",["BG"]],"Varna":[463,"Giurgiu–Ruse",["BG"]],"Chișinău":[392,"Albița",["MD"]]},"Cluj-Napoca":{"București":[440,"",0],"Arad":[350,"",0],"Bacău":[365,"",0],"Baia Mare":[150,"",0],"Brașov":[275,"",0],"Constanța":[681,"",0],"Craiova":[460,"",0],"Galați":[696,"",0],"Iași":[426,"",0],"Oradea":[155,"",0],"Pitești":[327,"",0],"Ploiești":[389,"",0],"Sibiu":[177,"",0],"Suceava":[306,"",0],"Târgu Mureș":[115,"",0],"Timișoara":[319,"",0],"Budapesta":[481,"Borș",["HU"]],"Viena":[722,"Borș",["HU","AT"]],"Bratislava":[681,"Borș",["HU","SK"]],"Praga":[1005,"Borș",["HU","SK","CZ"]],"München":[1132,"Borș",["HU","AT"]],"Ljubljana":[940,"Borș",["HU","SI"]],"Sofia":[765,"Calafat–Vidin",["BG"]],"Varna":[699,"Giurgiu–Ruse",["BG"]],"Chișinău":[565,"Sculeni",["MD"]]},"Constanța":{"București":[226,"",0],"Arad":[804,"",0],"Bacău":[422,"",0],"Baia Mare":[829,"",0],"Brașov":[399,"",0],"Cluj-Napoca":[679,"",0],"Craiova":[475,"",0],"Galați":[195,"",0],"Iași":[415,"",0],"Oradea":[828,"",0],"Pitești":[362,"",0],"Ploiești":[291,"",0],"Sibiu":[510,"",0],"Suceava":[568,"",0],"Târgu Mureș":[570,"",0],"Timișoara":[773,"",0],"Budapesta":[1064,"Nădlac",["HU"]],"Viena":[1299,"Nădlac",["HU","AT"]],"Bratislava":[1258,"Nădlac",["HU","SK"]],"Praga":[1582,"Nădlac",["HU","SK","CZ"]],"München":[1709,"Nădlac",["HU","AT"]],"Ljubljana":[1514,"Nădlac",["HU","SI"]],"Sofia":[606,"Giurgiu–Ruse",["BG"]],"Varna":[148,"Negru Vodă",["BG"]],"Chișinău":[461,"Albița",["MD"]]},"Craiova":{"București":[230,"",0],"Arad":[371,"",0],"Bacău":[536,"",0],"Baia Mare":[607,"",0],"Brașov":[273,"",0],"Cluj-Napoca":[457,"",0],"Constanța":[471,"",0],"Galați":[486,"",0],"Iași":[663,"",0],"Oradea":[483,"",0],"Pitești":[126,"",0],"Ploiești":[241,"",0],"Sibiu":[288,"",0],"Suceava":[682,"",0],"Târgu Mureș":[402,"",0],"Timișoara":[340,"",0],"Budapesta":[630,"Nădlac",["HU"]],"Viena":[865,"Nădlac",["HU","AT"]],"Bratislava":[824,"Nădlac",["HU","SK"]],"Praga":[1148,"Nădlac",["HU","SK","CZ"]],"München":[1275,"Nădlac",["HU","AT"]],"Ljubljana":[1080,"Nădlac",["HU","SI"]],"Sofia":[307,"Calafat–Vidin",["BG"]],"Varna":[489,"Giurgiu–Ruse",["BG"]],"Chișinău":[680,"Albița",["MD"]]},"Galați":{"București":[242,"",0],"Arad":[820,"",0],"Bacău":[198,"",0],"Baia Mare":[735,"",0],"Brașov":[316,"",0],"Cluj-Napoca":[585,"",0],"Constanța":[200,"",0],"Craiova":[491,"",0],"Iași":[220,"",0],"Oradea":[733,"",0],"Pitești":[378,"",0],"Ploiești":[208,"",0],"Sibiu":[526,"",0],"Suceava":[343,"",0],"Târgu Mureș":[487,"",0],"Timișoara":[789,"",0],"Budapesta":[1079,"Nădlac",["HU"]],"Viena":[1314,"Nădlac",["HU","AT"]],"Bratislava":[1273,"Nădlac",["HU","SK"]],"Praga":[1597,"Nădlac",["HU","SK","CZ"]],"München":[1724,"Nădlac",["HU","AT"]],"Ljubljana":[1529,"Nădlac",["HU","SI"]],"Sofia":[622,"Giurgiu–Ruse",["BG"]],"Varna":[338,"Negru Vodă",["BG"]],"Chișinău":[267,"Albița",["MD"]]},"Iași":{"București":[437,"",0],"Arad":[697,"",0],"Bacău":[134,"",0],"Baia Mare":[414,"",0],"Brașov":[326,"",0],"Cluj-Napoca":[427,"",0],"Constanța":[419,"",0],"Craiova":[663,"",0],"Galați":[220,"",0],"Oradea":[575,"",0],"Pitești":[550,"",0],"Ploiești":[405,"",0],"Sibiu":[427,"",0],"Suceava":[147,"",0],"Târgu Mureș":[330,"",0],"Timișoara":[666,"",0],"Budapesta":[957,"Nădlac",["HU"]],"Viena":[1192,"Nădlac",["HU","AT"]],"Bratislava":[1151,"Nădlac",["HU","SK"]],"Praga":[1475,"Nădlac",["HU","SK","CZ"]],"München":[1602,"Nădlac",["HU","AT"]],"Ljubljana":[1407,"Nădlac",["HU","SI"]],"Sofia":[834,"Giurgiu–Ruse",["BG"]],"Varna":[717,"Giurgiu–Ruse",["BG"]],"Chișinău":[148,"Sculeni",["MD"]]},"Oradea":{"București":[582,"",0],"Arad":[115,"",0],"Bacău":[507,"",0],"Baia Mare":[187,"",0],"Brașov":[417,"",0],"Cluj-Napoca":[156,"",0],"Constanța":[823,"",0],"Craiova":[484,"",0],"Galați":[838,"",0],"Iași":[568,"",0],"Pitești":[469,"",0],"Ploiești":[531,"",0],"Sibiu":[319,"",0],"Suceava":[459,"",0],"Târgu Mureș":[256,"",0],"Timișoara":[169,"",0],"Budapesta":[312,"Borș",["HU"]],"Viena":[552,"Borș",["HU","AT"]],"Bratislava":[511,"Borș",["HU","SK"]],"Praga":[835,"Borș",["HU","SK","CZ"]],"München":[962,"Borș",["HU","AT"]],"Ljubljana":[770,"Borș",["HU","SI"]],"Sofia":[688,"Calafat–Vidin",["BG"]],"Varna":[841,"Giurgiu–Ruse",["BG"]],"Chișinău":[707,"Sculeni",["MD"]]},"Pitești":{"București":[119,"",0],"Arad":[448,"",0],"Bacău":[425,"",0],"Baia Mare":[473,"",0],"Brașov":[138,"",0],"Cluj-Napoca":[323,"",0],"Constanța":[360,"",0],"Craiova":[125,"",0],"Galați":[375,"",0],"Iași":[552,"",0],"Oradea":[471,"",0],"Ploiești":[130,"",0],"Sibiu":[154,"",0],"Suceava":[571,"",0],"Târgu Mureș":[268,"",0],"Timișoara":[417,"",0],"Budapesta":[707,"Nădlac",["HU"]],"Viena":[942,"Nădlac",["HU","AT"]],"Bratislava":[901,"Nădlac",["HU","SK"]],"Praga":[1225,"Nădlac",["HU","SK","CZ"]],"München":[1352,"Nădlac",["HU","AT"]],"Ljubljana":[1157,"Nădlac",["HU","SI"]],"Sofia":[430,"Calafat–Vidin",["BG"]],"Varna":[378,"Giurgiu–Ruse",["BG"]],"Chișinău":[569,"Albița",["MD"]]},"Ploiești":{"București":[79,"",0],"Arad":[550,"",0],"Bacău":[282,"",0],"Baia Mare":[531,"",0],"Brașov":[112,"",0],"Cluj-Napoca":[381,"",0],"Constanța":[298,"",0],"Craiova":[241,"",0],"Galați":[210,"",0],"Iași":[408,"",0],"Oradea":[529,"",0],"Pitești":[128,"",0],"Sibiu":[250,"",0],"Suceava":[427,"",0],"Târgu Mureș":[283,"",0],"Timișoara":[518,"",0],"Budapesta":[809,"Nădlac",["HU"]],"Viena":[1044,"Nădlac",["HU","AT"]],"Bratislava":[1003,"Nădlac",["HU","SK"]],"Praga":[1327,"Nădlac",["HU","SK","CZ"]],"München":[1454,"Nădlac",["HU","AT"]],"Ljubljana":[1259,"Nădlac",["HU","SI"]],"Sofia":[476,"Giurgiu–Ruse",["BG"]],"Varna":[359,"Giurgiu–Ruse",["BG"]],"Chișinău":[426,"Albița",["MD"]]},"Sibiu":{"București":[267,"",0],"Arad":[293,"",0],"Bacău":[320,"",0],"Baia Mare":[318,"",0],"Brașov":[143,"",0],"Cluj-Napoca":[168,"",0],"Constanța":[507,"",0],"Craiova":[287,"",0],"Galați":[523,"",0],"Iași":[463,"",0],"Oradea":[316,"",0],"Pitești":[154,"",0],"Ploiești":[250,"",0],"Suceava":[375,"",0],"Târgu Mureș":[123,"",0],"Timișoara":[262,"",0],"Budapesta":[552,"Nădlac",["HU"]],"Viena":[788,"Nădlac",["HU","AT"]],"Bratislava":[746,"Nădlac",["HU","SK"]],"Praga":[1071,"Nădlac",["HU","SK","CZ"]],"München":[1198,"Nădlac",["HU","AT"]],"Ljubljana":[1003,"Nădlac",["HU","SI"]],"Sofia":[591,"Calafat–Vidin",["BG"]],"Varna":[525,"Giurgiu–Ruse",["BG"]],"Chișinău":[531,"Albița",["MD"]]},"Suceava":{"București":[456,"",0],"Arad":[645,"",0],"Bacău":[154,"",0],"Baia Mare":[296,"",0],"Brașov":[345,"",0],"Cluj-Napoca":[305,"",0],"Constanța":[569,"",0],"Craiova":[682,"",0],"Galați":[343,"",0],"Iași":[148,"",0],"Oradea":[460,"",0],"Pitești":[569,"",0],"Ploiești":[424,"",0],"Sibiu":[374,"",0],"Târgu Mureș":[272,"",0],"Timișoara":[614,"",0],"Budapesta":[683,"Petea",["HU"]],"Viena":[923,"Petea",["HU","AT"]],"Bratislava":[882,"Petea",["HU","SK"]],"Praga":[1206,"Petea",["HU","SK","CZ"]],"München":[1333,"Petea",["HU","AT"]],"Ljubljana":[1141,"Petea",["HU","SI"]],"Sofia":[853,"Giurgiu–Ruse",["BG"]],"Varna":[736,"Giurgiu–Ruse",["BG"]],"Chișinău":[274,"Sculeni",["MD"]]},"Târgu Mureș":{"București":[356,"",0],"Arad":[378,"",0],"Bacău":[260,"",0],"Baia Mare":[257,"",0],"Brașov":[171,"",0],"Cluj-Napoca":[107,"",0],"Constanța":[574,"",0],"Craiova":[402,"",0],"Galați":[487,"",0],"Iași":[322,"",0],"Oradea":[256,"",0],"Pitești":[269,"",0],"Ploiești":[284,"",0],"Sibiu":[123,"",0],"Suceava":[273,"",0],"Timișoara":[346,"",0],"Budapesta":[637,"Nădlac",["HU"]],"Viena":[872,"Nădlac",["HU","AT"]],"Bratislava":[831,"Nădlac",["HU","SK"]],"Praga":[1155,"Nădlac",["HU","SK","CZ"]],"München":[1282,"Nădlac",["HU","AT"]],"Ljubljana":[1087,"Nădlac",["HU","SI"]],"Sofia":[706,"Calafat–Vidin",["BG"]],"Varna":[640,"Giurgiu–Ruse",["BG"]],"Chișinău":[462,"Sculeni",["MD"]]},"Timișoara":{"București":[529,"",0],"Arad":[58,"",0],"Bacău":[588,"",0],"Baia Mare":[464,"",0],"Brașov":[411,"",0],"Cluj-Napoca":[314,"",0],"Constanța":[770,"",0],"Craiova":[339,"",0],"Galați":[785,"",0],"Iași":[660,"",0],"Oradea":[171,"",0],"Pitești":[416,"",0],"Ploiești":[518,"",0],"Sibiu":[266,"",0],"Suceava":[616,"",0],"Târgu Mureș":[349,"",0],"Budapesta":[317,"Nădlac",["HU"]],"Viena":[553,"Nădlac",["HU","AT"]],"Bratislava":[512,"Nădlac",["HU","SK"]],"Praga":[836,"Nădlac",["HU","SK","CZ"]],"München":[963,"Nădlac",["HU","AT"]],"Ljubljana":[768,"Nădlac",["HU","SI"]],"Sofia":[543,"Calafat–Vidin",["BG"]],"Varna":[788,"Giurgiu–Ruse",["BG"]],"Chișinău":[798,"Albița",["MD"]]}};
+const EUR=5.3491,HUF=.01463,CZK=.2179;
+// v: [zile, preț în moneda țării]
+const T={
+RO:{n:'România',d:'Rovinietă',m:'lei',c:1,u:'https://etoll.ro/',v:{6:[[1,22],[10,30],[30,48],[60,76],[365,254]],4:[[1,26],[10,35],[30,55],[60,87],[365,292]],0:[[1,29],[10,39],[30,62],[60,99],[365,330]]}},
+HU:{n:'Ungaria',m:'Ft',c:HUF,u:'https://ematrica.nemzetiutdij.hu/',v:[[1,5630],[10,6990],[30,11320],[365,62560]]},
+AT:{n:'Austria',m:'€',c:EUR,u:'https://shop.asfinag.at/',v:[[1,9.8],[10,13],[60,32.6],[365,108.9]]},
+SK:{n:'Slovacia',m:'€',c:EUR,u:'https://eznamka.sk/',v:[[1,8.1],[10,10.8],[30,17.1],[365,90]]},
+CZ:{n:'Cehia',m:'Kč',c:CZK,u:'https://edalnice.gov.cz/',v:[[1,230],[10,300],[30,480],[365,2570]]},
+SI:{n:'Slovenia',m:'€',c:EUR,u:'https://evinjeta.dars.si/',v:[[7,16],[30,32],[365,117.5]]},
+BG:{n:'Bulgaria',m:'€',c:EUR,u:'https://bgtoll.bg/',v:[[1,5.3],[7,10],[30,19.9],[90,35.9],[365,64.5]]},
+MD:{n:'Republica Moldova',m:'€',c:EUR,u:'https://vinieta.gov.md/',v:[[7,4],[15,8],[30,16],[90,45],[180,85]]}};
+// taxe de pod: [dus, întors] în euro
+const POD={'Giurgiu–Ruse':[0,2],'Calafat–Vidin':[6,6]};
+const zl=n=>n===1?'1 zi':n===365?'1 an':n+(n<20?' zile':' de zile');
+// cea mai ieftină combinație care acoperă n zile
+function acopera(v,n){const b=[[0,[]]];for(let i=1;i<=n;i++){b[i]=null;for(const [z,p] of v){const a=b[Math.max(0,i-z)],s=a[0]+p;if(!b[i]||s<b[i][0]-1e-9)b[i]=[s,[...a[1],z]]}}return b[n]}
+function vinieta(v,n,dus,tranzit){if(dus)return acopera(v,1);const a=acopera(v,n);if(!tranzit||n<2)return a;const o=acopera(v,1),d=[2*o[0],[...o[1],...o[1]]];return d[0]<a[0]?d:a}
+function calc(x){const [km,vama,tari]=DIST[x.de][x.la],k=km*(x.dus?1:2),l=k*x.co/100,r=[{t:'Carburant',s:l,lei:l*x.pr}];
+ const add=(c,v,tr)=>{const [p,z]=vinieta(v,x.zi,x.dus,tr);r.push({c,z,p,lei:p*T[c].c})};
+ if(x.no!=='x')add('RO',T.RO.v[x.no],!!tari);
+ (tari||[]).forEach((c,i)=>add(c,T[c].v,x.la==='München'||i<tari.length-1));
+ const pod=POD[vama];if(pod){const e=x.dus?pod[0]:pod[0]+pod[1];if(e)r.push({t:'Pod '+vama,e,lei:e*EUR})}
+ return{km:k,vama,r,tot:r.reduce((a,b)=>a+b.lei,0)}}
+const nr=(n,z=0)=>n.toLocaleString('ro-RO',{minimumFractionDigits:z,maximumFractionDigits:z});
+const ban=(p,m)=>nr(p,Number.isInteger(p)?0:2)+' '+m;
+if(typeof document!=='undefined'){
+const $=i=>document.getElementById(i),RO=Object.keys(DIST),EX=Object.keys(DIST[RO[0]]).filter(c=>!RO.includes(c)),op=a=>a.map(c=>`<option>${c}</option>`).join('');
+$('de').innerHTML=op(RO);
+function dest(){const v=$('la').value||'Budapesta';$('la').innerHTML=`<optgroup label="În afara țării">${op(EX)}</optgroup><optgroup label="România">${op(RO.filter(c=>c!==$('de').value))}</optgroup>`;$('la').value=v;if(!$('la').value)$('la').value='Budapesta'}
+const num=i=>parseFloat($(i).value.replace(',','.'));
+function draw(){const x={de:$('de').value,la:$('la').value,dus:$('dr').value==='0',zi:num('zi'),co:num('co'),pr:num('pr'),no:$('no').value};
+ $('zb').hidden=x.dus;let er='';
+ if(!x.dus&&!(Number.isInteger(x.zi)&&x.zi>=1&&x.zi<=60))er='Scrie un număr de zile între 1 și 60.';
+ else if(!(x.co>0&&x.co<=40))er='Scrie un consum între 0 și 40 de litri la 100 km.';
+ else if(!(x.pr>0&&x.pr<=50))er='Scrie un preț pe litru între 0 și 50 de lei.';
+ if(er){$('res').innerHTML=`<p class="big">Mai verifică o dată</p><p>${er}</p>`;return}
+ const c=calc(x),nume=z=>{const m={};z.forEach(a=>m[a]=(m[a]||0)+1);return Object.entries(m).map(([a,b])=>(b>1?b+' × ':'')+zl(+a)).join(' + ')};
+ $('res').innerHTML=`<p class="ru">${x.de} – ${x.la}, ${x.dus?'doar dus':'dus-întors'}</p><p class="tot">${nr(Math.round(c.tot))} lei</p><p>${nr(c.km)} km${c.vama?', prin '+c.vama:''}</p><dl>`+c.r.map(a=>a.c?`<div><dt>${a.c==='RO'?'Rovinietă':'Vinietă '+T[a.c].n}<small>${nume(a.z)}${a.c==='RO'?'':', '+ban(a.p,T[a.c].m)} · <a href="${T[a.c].u}" target="_blank" rel="noopener">site oficial</a></small></dt><dd>${nr(a.lei)} lei</dd></div>`:`<div><dt>${a.t}<small>${a.e?ban(a.e,'€'):nr(a.s,1)+' litri'}</small></dt><dd>${nr(a.lei)} lei</dd></div>`).join('')+'</dl>'}
+$('tb').innerHTML=Object.entries(T).map(([c,t])=>{const f=(n,v)=>`<div class="tr"><h3>${n}</h3><ul>${v.map(([z,p])=>`<li><span>${zl(z)}</span><b>${ban(p,t.m)}</b></li>`).join('')}</ul></div>`;return c==='RO'?f('România, Euro 6 sau 7',t.v[6])+f('România, Euro 4 sau 5',t.v[4])+f('România, Euro 0–3',t.v[0]):f(t.n,t.v)}).join('');
+dest();$('de').addEventListener('change',()=>{dest();draw()});$('ca').addEventListener('change',()=>{$('pr').value=$('ca').value.replace('.',',');draw()});
+for(const i of ['la','dr','no'])$(i).addEventListener('change',draw);for(const i of ['zi','co','pr'])$(i).addEventListener('input',draw);draw()}
+</script>
+</body>
+</html>
