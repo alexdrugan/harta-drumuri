@@ -1086,9 +1086,9 @@ if(location.hash==='#legislatie'&&mob())up(true);
 const ft=document.querySelector('body>footer'),place=()=>{if(mob()){if(ft.parentNode!==a)a.append(ft)}else if(ft.parentNode===a)document.body.insertBefore(ft,document.querySelector('body>script'))};place();matchMedia('(max-width:900px)').addEventListener('change',place);
 let y0=null,cur=0,ty=0,drag=false,t0=0,noClick=false;const peek=()=>innerHeight<=500?74:150;
 sh.addEventListener('pointerdown',e=>{if(!mob()||e.button>0)return;y0=e.clientY;t0=performance.now();drag=false;cur=a.classList.contains('up')?0:a.offsetHeight-peek();ty=cur});
-sh.addEventListener('pointermove',e=>{if(y0===null)return;const dy=e.clientY-y0;if(!drag){if(Math.abs(dy)<8)return;drag=true;a.classList.add('drag');try{sh.setPointerCapture(e.pointerId)}catch(_){}}ty=Math.max(0,Math.min(a.offsetHeight-peek(),cur+dy));a.style.transform=`translateY(${ty}px)`});
+addEventListener('pointermove',e=>{if(y0===null)return;const dy=e.clientY-y0;if(!drag){if(Math.abs(dy)<8)return;drag=true;a.classList.add('drag');try{sh.setPointerCapture(e.pointerId)}catch(_){}}ty=Math.max(0,Math.min(a.offsetHeight-peek(),cur+dy));a.style.transform=`translateY(${ty}px)`});
 const end=e=>{if(y0===null)return;const dy=e.clientY-y0,v=dy/Math.max(1,performance.now()-t0);y0=null;if(!drag)return;drag=false;noClick=true;setTimeout(()=>noClick=false,350);a.classList.remove('drag');a.style.transform='';up(v<-.4?true:v>.4?false:ty<(a.offsetHeight-peek())/2)};
-sh.addEventListener('pointerup',end);sh.addEventListener('pointercancel',end);
+addEventListener('pointerup',end);addEventListener('pointercancel',end);
 sh.addEventListener('click',e=>{if(noClick){e.stopPropagation();e.preventDefault()}},true);
 })();
 </script>
