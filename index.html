@@ -826,6 +826,7 @@ main.pshut .ptog{right:12px;border-radius:10px;border-right:1px solid var(--line
  .leg{bottom:160px}
  footer{padding-bottom:170px}
 }
+@media(max-width:900px) and (max-height:500px){aside{transform:translateY(calc(100% - 74px))}aside.shut{transform:translateY(calc(100% - 74px))}aside.up{transform:none}.mapbox .leg{bottom:84px;max-height:calc(100% - 150px)}.grab{padding:5px 0 0}}
 .ptog:focus-visible,.grab:focus-visible{outline:3px solid var(--sign);outline-offset:2px}
 </style>
 </head>
@@ -909,13 +910,16 @@ document.getElementById('kpis').innerHTML=[
 document.getElementById('upd').textContent='Actualizat: '+fd(META.updated)+'.';
 
 // map
-const map=L.map('map',{zoomSnap:.25,zoomDelta:.5,attributionControl:false,minZoom:6,maxZoom:12.5,preferCanvas:true}).fitBounds([[43.62,20.26],[48.3,30.1]],innerWidth>900?{paddingBottomRight:[410,0]}:{paddingBottomRight:[0,150]});
+const map=L.map('map',{zoomSnap:.25,zoomDelta:.5,attributionControl:false,minZoom:6,maxZoom:12.5,preferCanvas:true}).fitBounds([[43.62,20.26],[48.3,30.1]],innerWidth>900?{paddingBottomRight:[410,0]}:{paddingBottomRight:[0,innerHeight>500?150:74]});
 [['base',300],['det',350],['roads',420],['lbl',460]].forEach(([n,z])=>{map.createPane(n).style.zIndex=z});
 map.getPane('lbl').style.pointerEvents='none';
 const rB=L.canvas({pane:'base'}),rR=L.canvas({pane:'roads',tolerance:7});
 const ll=a=>a.map(([x,y])=>[y,x]);
 // neighbours, land, counties, water
-NB.forEach(c=>L.polygon(c.p.map(pg=>pg.map(ll)),{renderer:rB,pane:'base',stroke:true,color:C.jud,weight:.8,fillColor:C.nb,fillOpacity:1,interactive:false}).addTo(map));
+NB.forEach(c=>{L.polygon(c.p.map(pg=>pg.map(ll)),{renderer:rB,pane:'base',stroke:false,fillColor:C.nb,fillOpacity:1,interactive:false}).addTo(map);
+ const E=(u,v)=>(u[0]===v[0]&&(u[0]===19||u[0]===31.2))||(u[1]===v[1]&&(u[1]===42.8||u[1]===49.2)),runs=[];/* nu desenăm marginile tăieturii datelor (19–31,2°E, 42,8–49,2°N) */
+ const rings=[],wk=g=>{typeof g[0][0]==='number'?rings.push(g):g.forEach(wk)};wk(c.p);rings.forEach(r=>{let cur=[r[0]];for(let i=1;i<r.length;i++){if(E(r[i-1],r[i])){if(cur.length>1)runs.push(cur);cur=[r[i]]}else cur.push(r[i])}if(cur.length>1)runs.push(cur)});
+ L.polyline(runs.map(ll),{renderer:rB,pane:'base',color:C.jud,weight:.8,interactive:false}).addTo(map)});
 L.geoJSON({type:'Feature',geometry:RO},{renderer:rB,pane:'base',style:{stroke:false,fillColor:C.land,fillOpacity:1},interactive:false}).addTo(map);
 const MD=NB.find(c=>c.n==='Moldova');if(MD)L.polygon(MD.p.map(pg=>pg.map(ll)),{renderer:rB,pane:'base',stroke:false,fillColor:C.land,fillOpacity:1,interactive:false}).addTo(map);
 const rD=L.canvas({pane:'det'});
@@ -1072,7 +1076,7 @@ render();
 const g=document.createElement('button');g.className='grab';g.setAttribute('aria-label','Arată sau ascunde știrile');g.setAttribute('aria-expanded','false');const sh=document.createElement('div');sh.className='shd';sh.append(g,a.querySelector('.tabs'));a.prepend(sh);
 const up=v=>{a.classList.toggle('up',v);g.setAttribute('aria-expanded',v);if(!v)a.scrollTop=0};
 g.addEventListener('click',()=>up(!a.classList.contains('up')));
-a.querySelector('.tabs').addEventListener('click',()=>{if(mob())up(true)});
+a.querySelector('.tabs').addEventListener('click',e=>{if(!e.target.closest('[role=tab]'))return;if(mob())up(true);a.scrollTop=0});a.querySelector('.tabs').addEventListener('keydown',()=>setTimeout(()=>{a.scrollTop=0}));
 const t=document.createElement('button');t.className='ptog';t.textContent='▸';t.title='Ascunde panoul cu știri';t.setAttribute('aria-label','Ascunde panoul cu știri');m.append(t);
 t.addEventListener('click',()=>{const s=a.classList.toggle('shut');m.classList.toggle('pshut',s);t.textContent=s?'◂ Știri și legislație':'▸';t.title=s?'Arată panoul cu știri':'Ascunde panoul cu știri';t.setAttribute('aria-label',t.title)});
 if(location.hash==='#legislatie'&&mob())up(true);})();
