@@ -163,11 +163,11 @@ const today=$('st').value;
 const auto=()=>{const m=MOT.find(a=>a[0]===$('mo').value);$('zi').value=m[2]+(+$('ma').value?30:0)};
 function draw(){
  const x={mo:$('mo').value,ma:+$('ma').value,su:+$('su').value,zi:+$('zi').value,st:$('st').value,an:+$('an').value,pl:+$('pl').value},r=calc(x),e=$('res');
- let h='';e.className='res '+(r.poate?'da':'nu');
- if(r.poate){h+=`<h3>Poți cere reducerea cu ${r.red} ${r.red<20?"zile":"de zile"}</h3>`;
+ const tarziu=r.poate&&!!x.st&&r.termen<today;let h='';e.className='res '+(r.poate&&!tarziu?'da':'nu');
+ if(tarziu)h+=`<h3>Termenul pentru cerere a trecut</h3><p>Cererea se putea depune până pe <strong>${ro(r.termen)}</strong>. Verifică în acte prima zi de suspendare.</p><p>Fără reducere, ultima zi de suspendare este <strong>${ro(r.fin)}</strong>.</p>`;
+ else if(r.poate){h+=`<h3>Poți cere reducerea cu ${r.red} ${r.red<20?"zile":"de zile"}</h3>`;
   if(x.st){h+=`<dl><dt>Fără reducere, ultima zi este</dt><dd>${ro(r.fin)}</dd><dt>Cu reducere, ultima zi este</dt><dd>${ro(r.finRed)}</dd><dt>Depui cererea cel târziu pe</dt><dd>${ro(r.termen)}</dd></dl>`;
-   if(r.termen<today)h+='<p><strong>Termenul pentru cerere a trecut.</strong> Verifică prima zi de suspendare din acte.</p>';
-   else h+='<p>Dă testul și depune cererea din timp: răspunsul poate dura până la 5 zile.</p>'}
+   h+='<p>Dă testul și depune cererea din timp: răspunsul poate dura până la 5 zile.</p>'}
   else h+='<p>Alege prima zi de suspendare ca să vezi datele.</p>';
   if(r.plata)h+='<p><strong>Plătește întâi amenzile de circulație.</strong> Fără dovada plății, cererea nu îndeplinește condițiile.</p>'}
  else{h+='<h3>Din ce ai ales, perioada nu se poate reduce</h3><ul>'+r.motive.map(t=>`<li>${t}</li>`).join('')+'</ul>';
