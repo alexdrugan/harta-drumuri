@@ -7,101 +7,110 @@
 <meta name="description" content="Află dacă poți reduce suspendarea permisului cu o treime, până când depui cererea și ce acte îți trebuie. Test gratuit cu întrebări explicate, fără cont.">
 <link rel="canonical" href="https://harta.live/permis-suspendat/">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1512);--ink:light-dark(#14201a,#e8efe9);--mute:light-dark(#526158,#a5b5ab);--line:light-dark(#d5ded8,#2b3a32);--sign:#0b6b3a;--ok:light-dark(#0b6b3a,#5fd694);--okbg:light-dark(#e3f5ea,#12301f);--no:light-dark(#b3261e,#ff9d94);--nobg:light-dark(#fdeaea,#3a1816);--card:light-dark(#f5f8f6,#151d18)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141618);--ink:light-dark(#17191b,#f1f2f0);--mute:light-dark(#565b60,#adb3b7);--line:light-dark(#d9dcde,#363b3f);--soft:light-dark(#f3f4f4,#1e2124);--ok:light-dark(#0b6b3a,#6fdd9f);--okbg:light-dark(#e2f5e9,#143322);--no:light-dark(#b3261e,#ffa79f);--nobg:light-dark(#fdeaea,#3d1a18);--y:#ffd23f;--k:#1b1d1f}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:var(--ok)}
-header{background:var(--sign);color:#fff;padding:14px 16px 20px}
-header a{color:#fff}
-.w{max-width:760px;margin:0 auto}
-header .back{display:inline-block;padding:8px 0;font-size:15px}
-h1{font-size:30px;line-height:1.15;margin:6px 0 8px;text-wrap:balance}
-header p{margin:0;max-width:60ch}
-main{padding:0 16px 32px}main.w{max-width:792px}
-section{padding:28px 0 4px;border-bottom:1px solid var(--line)}
-section:last-of-type{border:0}
-h2{font-size:23px;line-height:1.25;margin:0 0 10px;text-wrap:balance}
-h3{font-size:18px;margin:18px 0 6px}
-p{margin:0 0 12px}
-li{margin-bottom:8px}ul,ol{padding-left:22px;margin:0 0 16px}
-label{display:block;font-weight:650;margin:14px 0 4px}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+.in{max-width:1120px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.hero{background:var(--y);color:var(--k)}
+.hero :focus-visible{outline-color:var(--k)}
+nav{display:flex;justify-content:space-between;gap:12px;font-size:15px;font-weight:600}
+nav a{display:inline-flex;align-items:center;min-height:48px;text-decoration:none}nav a:hover{text-decoration:underline}
+nav span{display:flex;gap:20px}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 56px;align-items:center;padding:32px 0 56px}
+h1{font-size:clamp(33px,4.6vw,52px);line-height:1.05;letter-spacing:-.025em;font-weight:800;margin:0 0 14px;text-wrap:balance}
+.lead{font-size:18px;margin:0 0 18px;max-width:36ch}
+.sec{display:inline-flex;align-items:center;min-height:48px;font-weight:700}
+.road{background:var(--k);color:#fff;border-radius:20px;padding:26px 28px 28px;box-shadow:0 18px 40px -18px #0009}
+.road :focus-visible{outline-color:var(--y)}
+.lane{display:flex;gap:6px;margin:0 0 22px}
+.lane i{flex:1;height:7px;border-radius:2px;background:#ffffff73}
+.lane i.now{background:#fff}.lane i.y{background:#4fd08a}.lane i.n{background:#ff7b70}
+.big{font-size:clamp(27px,3vw,36px);line-height:1.12;letter-spacing:-.02em;font-weight:800;margin:0 0 8px;text-wrap:balance}
+.road p{margin:0 0 20px;color:#d3d7d9}.road .big{color:#fff;margin-bottom:8px}
+button{font:inherit;cursor:pointer;min-height:52px;border-radius:12px;padding:12px 18px;transition:background .15s}
+.go{background:var(--y);color:var(--k);border:0;font-weight:800;font-size:19px;width:100%;min-height:60px}
+.go:hover{background:#ffe07a}
+.alt{background:none;color:#fff;border:1.5px solid #ffffff80;width:100%;font-weight:600}.alt:hover{background:#ffffff1a}
+.row{display:grid;gap:10px}
+.road .pr{font-size:15px;margin:0 0 8px;display:flex;justify-content:space-between}
+.road .q{font-size:22px;line-height:1.28;font-weight:750;margin:0 0 16px;color:#fff;outline:0}
+.an{text-wrap:pretty;display:block;width:100%;text-align:left;margin:0 0 10px;background:#2b2e31;color:#fff;border:1.5px solid #6d7378}
+.an:not([disabled]):hover{background:#3a3e42;border-color:#fff}
+.an[disabled]{cursor:default;opacity:1;color:#c3c8cb}
+.an.ok{background:#12402a;border-color:#4fd08a;color:#fff}.an.bad{background:#4d1f1b;border-color:#ff7b70;color:#fff}
+.ex{margin:4px 0 16px;color:#fff}.road .fine,.road .art{color:#bcc2c5;font-size:15px}
+.rec{padding-left:20px;margin:0 0 18px}.rec li{margin-bottom:10px}
+.band{padding:56px 0}.soft{background:var(--soft)}
+h2{font-size:clamp(27px,3.4vw,38px);line-height:1.1;letter-spacing:-.02em;font-weight:800;margin:0 0 10px;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;margin:0 0 8px}
+.band>.in>p{max-width:65ch;margin:0 0 24px}
+.calc{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:32px 48px;align-items:start}
+label{display:block;font-weight:650;margin:0 0 6px;line-height:1.35}
 label small{display:block;font-weight:400;color:var(--mute);font-size:15px}
-select,input{font:inherit;width:100%;min-height:48px;padding:8px 10px;border:1px solid var(--mute);border-radius:8px;background:var(--bg);color:var(--ink)}
-:focus-visible{outline:3px solid #d97706;outline-offset:2px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:end}
-@media(max-width:560px){.two{grid-template-columns:1fr}h1{font-size:26px}}
-.res{margin:20px 0 24px;padding:16px 18px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
-.res.da{background:var(--okbg);border-color:var(--ok)}.res.nu{background:var(--nobg);border-color:var(--no)}
-.res h3{margin:0 0 8px;font-size:20px}.res p:last-child,.res ul:last-child{margin-bottom:0}
-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 0 12px}dt{color:var(--mute)}dd{margin:0;font-weight:700}
-@media(max-width:560px){dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:8px}}
-button{font:inherit;cursor:pointer;min-height:48px;border-radius:8px;padding:10px 16px}
-.go{background:var(--sign);color:#fff;border:1px solid var(--sign);font-weight:700}
-.alt{background:var(--bg);color:var(--ink);border:1px solid var(--mute)}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 24px}
-.an{display:block;width:100%;text-align:left;margin:0 0 10px;background:var(--bg);color:var(--ink);border:1px solid var(--mute)}
-.an[disabled]{cursor:default;opacity:1}
-.an.ok{background:var(--okbg);border:2px solid var(--ok)}.an.bad{background:var(--nobg);border:2px solid var(--no)}
-.pr{color:var(--mute);font-size:15px}
-.ex{padding:12px 14px;background:var(--card);border-radius:8px;margin:0 0 14px}
-.q{font-size:20px;line-height:1.35;font-weight:700;margin:4px 0 14px}
-.fine{font-size:15px;color:var(--mute)}
+.fd{margin-bottom:20px}
+select,input{font:inherit;width:100%;min-height:52px;padding:10px 12px;border:1.5px solid var(--mute);border-radius:12px;background:var(--bg);color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:end}
+.res{position:sticky;top:20px;padding:24px;border-radius:20px;background:var(--okbg)}
+.res.nu{background:var(--nobg)}
+.res h3{font-size:25px;line-height:1.15;letter-spacing:-.01em;margin:0 0 16px;color:var(--ok)}.res.nu h3{color:var(--no)}
+.res p{margin:0 0 12px}.res>:last-child{margin-bottom:0}.res ul{padding-left:20px;margin:0 0 14px}
+.bar{display:flex;gap:4px;margin:0 0 18px;font-size:15px;font-weight:700}
+.bar span{flex:2;background:var(--ok);color:var(--bg);border-radius:8px;padding:8px 10px}
+.bar span+span{flex:1;background:none;color:var(--ok);border:2px dashed var(--ok);padding:6px 8px;white-space:nowrap}
+dl{margin:0 0 16px}dl div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 16px;padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}dt{color:var(--ink)}dd{margin:0;font-weight:800}
+.steps{list-style:none;counter-reset:p;padding:0;margin:28px 0 20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.steps li{counter-increment:p;border-top:4px solid var(--y);padding-top:14px}
+.steps li::before{content:counter(p);display:block;font-size:34px;line-height:1;font-weight:800;margin-bottom:10px}
+.steps strong{display:block;font-size:19px;line-height:1.25;margin-bottom:6px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:32px 56px;margin-top:44px}
+.duo ul,.src ul{padding-left:20px;margin:0}li{margin-bottom:8px}.duo p{margin:0}
+.fine{font-size:15px;color:var(--mute)}.src{font-size:16px}.src p{max-width:75ch;margin:0 0 12px}.src ul{margin-bottom:16px}
+.run .intro{display:none}.run .top{grid-template-columns:minmax(0,720px);justify-content:center}
+@media(max-width:860px){.top,.calc,.duo{grid-template-columns:minmax(0,1fr)}.top{padding:10px 0 32px;gap:18px}.lead{font-size:17px;margin:0;max-width:none}h1{margin-bottom:8px}.intro .sec{display:none}.steps{grid-template-columns:1fr 1fr}.res{position:static}.band{padding:40px 0}.road{padding:20px 20px 22px}.lane{gap:4px;margin-bottom:18px}.run .top{padding-top:0}}
+@media(max-width:540px){.steps,.two{grid-template-columns:minmax(0,1fr)}nav .x{display:none}}
 </style>
 </head>
 <body>
-<header><div class="w">
-<a class="back" href="https://harta.live/">← Harta autostrăzilor</a>
-<h1>Permis suspendat: poți reduce perioada?</h1>
-<p>Calculează ultima zi de suspendare și termenul cererii, vezi actele și exersează testul. Gratuit, fără cont.</p>
-</div></header>
-<main class="w">
-
-<section id="calculator"><h2>Calculator</h2>
-<form id="f" onsubmit="return false">
-<label for="mo">De ce a fost suspendat permisul?</label><select id="mo"></select>
-<label for="ma">Ți s-au adăugat 30 de zile peste perioada obișnuită?<small>De exemplu, pentru o abatere nouă la mai puțin de 6 luni după ultima suspendare sau pentru că nu ai predat permisul la timp.</small></label>
-<select id="ma"><option value="0">Nu</option><option value="1">Da</option></select>
-<label for="su">Sunt mai multe suspendări adunate în același proces-verbal?</label>
-<select id="su"><option value="0">Nu, una singură</option><option value="1">Da, toate de câte 30 sau 60 de zile</option><option value="2">Da, iar cel puțin una e de 90 sau 120 de zile</option></select>
+<div class="hero" id="hero"><div class="in">
+<nav aria-label="Navigare"><a href="https://harta.live/">← Harta drumurilor</a><span class="x"><a href="#calculator">Calculator</a><a href="#acte">Pași și acte</a></span></nav>
+<div class="top" id="test">
+<div class="intro"><h1>Permis suspendat? Exersează testul</h1>
+<p class="lead">Promovarea lui poate scurta suspendarea cu o treime. Gratuit, fără cont.</p>
+<a class="sec" href="#calculator">Calculează dacă poți reduce perioada ↓</a></div>
+<div class="road"><div class="lane" id="lane" aria-hidden="true"></div><div id="t"><p class="big">15 întrebări. Treci cu 13.</p><noscript><p>Testul și calculatorul au nevoie de JavaScript.</p></noscript></div></div>
+</div></div></div>
+<main>
+<section class="band" id="calculator"><div class="in"><h2>Poți reduce perioada?</h2>
+<p>Alege motivul și prima zi de suspendare. Vezi imediat datele tale.</p>
+<div class="calc"><form id="f" onsubmit="return false">
+<div class="fd"><label for="mo">De ce a fost suspendat permisul?</label><select id="mo"></select></div>
 <div class="two">
-<div><label for="zi">Zile de suspendare, în total<small>Verifică în acte.</small></label><select id="zi"></select></div>
-<div><label for="st">Prima zi de suspendare<small>Din proces-verbal, dovadă sau înștiințare.</small></label><input type="date" id="st"></div>
-</div>
-<div class="two">
-<div><label for="an">Aveai permisul de cel puțin un an când ai fost sancționat?</label><select id="an"><option value="1">Da</option><option value="0">Nu</option></select></div>
-<div><label for="pl">Ai plătit toate amenzile de circulație?</label><select id="pl"><option value="1">Da</option><option value="0">Nu încă</option></select></div>
-</div>
-</form>
-<div class="res" id="res" aria-live="polite"></div>
-<noscript><p>Calculatorul și testul au nevoie de JavaScript. Regulile și actele sunt mai jos.</p></noscript>
-</section>
-
-<section id="acte"><h2>Ce ai de făcut și ce acte îți trebuie</h2>
-<ol>
-<li><strong>Dă testul</strong> la orice serviciu de permise și înmatriculări din țară. Din 1 iulie 2026 nu se mai dă la Poliția Rutieră. Întreabă întâi de program și de programare. Ia actul de identitate și dovada primită în locul permisului.</li>
-<li><strong>Plătește amenzile</strong> de circulație datorate la primăria de domiciliu și cere dovada plății.</li>
-<li><strong>Depune cererea de reducere</strong> la poliția rutieră din județul în care ai fost sancționat, în primele două treimi ale suspendării. Atașează dovada plății și rezultatul testului.</li>
-<li><strong>Așteaptă răspunsul.</strong> Vine în scris, în cel mult 5 zile de la înregistrarea cererii. Nu conduce până nu ai confirmarea reducerii și dreptul de a conduce.</li>
-</ol>
-<p class="fine">Legea cere testul promovat, vechimea de un an și dovada plății. Celelalte acte pot diferi de la un județ la altul, așa că sună înainte la serviciul unde mergi.</p>
-<h3>Când nu se poate reduce</h3>
-<ul>
+<div class="fd"><label for="st">Prima zi de suspendare<small>Din proces-verbal, dovadă sau înștiințare.</small></label><input type="date" id="st"></div>
+<div class="fd"><label for="zi">Zile de suspendare, în total<small>Verifică în acte.</small></label><select id="zi"></select></div>
+<div class="fd"><label for="an">Aveai permisul de cel puțin un an când ai fost sancționat?</label><select id="an"><option value="1">Da</option><option value="0">Nu</option></select></div>
+<div class="fd"><label for="pl">Ai plătit toate amenzile de circulație?</label><select id="pl"><option value="1">Da</option><option value="0">Nu încă</option></select></div></div>
+<div class="fd"><label for="ma">Ți s-au adăugat 30 de zile peste perioada obișnuită?<small>De exemplu, pentru o abatere nouă la mai puțin de 6 luni după ultima suspendare sau pentru că nu ai predat permisul la timp.</small></label><select id="ma"><option value="0">Nu</option><option value="1">Da</option></select></div>
+<div class="fd"><label for="su">Sunt mai multe suspendări adunate în același proces-verbal?</label><select id="su"><option value="0">Nu, una singură</option><option value="1">Da, toate de câte 30 sau 60 de zile</option><option value="2">Da, iar cel puțin una e de 90 sau 120 de zile</option></select></div>
+</form><div class="res" id="res" aria-live="polite"></div></div></div></section>
+<section class="band soft" id="acte"><div class="in"><h2>Ce ai de făcut și ce acte îți trebuie</h2>
+<ol class="steps">
+<li><strong>Dă testul</strong> Mergi la orice serviciu de permise și înmatriculări din țară. Din 1 iulie 2026 nu se mai dă la Poliția Rutieră. Întreabă întâi de program și de programare. Ia actul de identitate și dovada primită în locul permisului.</li>
+<li><strong>Plătește amenzile</strong> Achită amenzile de circulație datorate la primăria de domiciliu și cere dovada plății.</li>
+<li><strong>Depune cererea</strong> Mergi la poliția rutieră din județul în care ai fost sancționat, în primele două treimi ale suspendării. Atașează dovada plății și rezultatul testului.</li>
+<li><strong>Așteaptă răspunsul</strong> Vine în scris, în cel mult 5 zile de la înregistrarea cererii. Nu conduce până nu ai confirmarea reducerii și dreptul de a conduce.</li>
+</ol><p class="fine">Legea cere testul promovat, vechimea de un an și dovada plății. Celelalte acte pot diferi de la un județ la altul, așa că sună înainte la serviciul unde mergi.</p>
+<div class="duo"><div><h3>Când nu se poate reduce</h3><ul>
 <li>ai condus după ce ai băut alcool;</li>
 <li>ai depășit viteza cu mai mult de 70 km/h, nu ai oprit la calea ferată când era obligatoriu sau ai întors, ai mers înapoi ori pe contrasens pe autostradă sau drum expres;</li>
 <li>ai strâns din nou 15 puncte în 12 luni de la ultima suspendare;</li>
 <li>perioada a fost deja mărită potrivit legii;</li>
 <li>ai mai multe suspendări adunate, iar una dintre ele e de 90 sau 120 de zile.</li>
-</ul>
-<h3>Când testul e obligatoriu</h3>
-<p>Trebuie să treci testul înainte să expire suspendarea dacă ai condus după ce ai băut alcool. La fel, dacă ai provocat pagube într-un accident pentru că nu ai acordat prioritate, ai depășit greșit, ai trecut pe roșu sau ai mers pe contrasens. Regula se aplică și suspendării de 180 de zile după un dosar penal. Dacă nu îl treci la timp, suspendarea se prelungește automat cu 30 de zile.</p>
-</section>
-
-<section id="test"><h2>Test gratuit: 13 din 15</h2>
-<p>La testul real primești 15 întrebări și treci cu cel puțin 13 răspunsuri corecte. Aici ai 30 de întrebări scrise de noi, din lege. <strong>Nu sunt întrebările oficiale de la examen.</strong></p>
-<div id="t"></div>
-</section>
-
-<section id="surse"><h2>Surse și limite</h2>
+</ul></div><div><h3>Când testul e obligatoriu</h3><p>Trebuie să treci testul înainte să expire suspendarea dacă ai condus după ce ai băut alcool. La fel, dacă ai provocat pagube într-un accident pentru că nu ai acordat prioritate, ai depășit greșit, ai trecut pe roșu sau ai mers pe contrasens. Regula se aplică și suspendării de 180 de zile după un dosar penal. Dacă nu îl treci la timp, suspendarea se prelungește automat cu 30 de zile.</p></div></div></div></section>
+<section class="band src" id="surse"><div class="in"><h2>Surse și limite</h2>
 <p>Regulile au fost verificate pe 30 decembrie 2026, pe portalul legislativ al Ministerului Justiției:</p>
 <ul>
 <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/316857" target="_blank" rel="noopener">Codul rutier, OUG nr. 195/2002</a>, art. 100–104, 106¹ și 106²;</li>
@@ -110,7 +119,7 @@ button{font:inherit;cursor:pointer;min-height:48px;border-radius:8px;padding:10p
 </ul>
 <p>Pagina este informativă. Nu este un site oficial și nu înlocuiește răspunsul poliției sau sfatul unui avocat. Ce alegi aici rămâne în browserul tău: nu trimitem și nu salvăm nimic.</p>
 <p><a href="https://harta.live/#legislatie">Vezi ce se schimbă în legislația rutieră</a></p>
-</section>
+</div></section>
 </main>
 <script>
 const MOT=[
@@ -166,7 +175,7 @@ function draw(){
  const tarziu=r.poate&&!!x.st&&r.termen<today;let h='';e.className='res '+(r.poate&&!tarziu?'da':'nu');
  if(tarziu)h+=`<h3>Termenul pentru cerere a trecut</h3><p>Cererea se putea depune până pe <strong>${ro(r.termen)}</strong>. Verifică în acte prima zi de suspendare.</p><p>Fără reducere, ultima zi de suspendare este <strong>${ro(r.fin)}</strong>.</p>`;
  else if(r.poate){h+=`<h3>Poți cere reducerea cu ${r.red} ${r.red<20?"zile":"de zile"}</h3>`;
-  if(x.st){h+=`<dl><dt>Fără reducere, ultima zi este</dt><dd>${ro(r.fin)}</dd><dt>Cu reducere, ultima zi este</dt><dd>${ro(r.finRed)}</dd><dt>Depui cererea cel târziu pe</dt><dd>${ro(r.termen)}</dd></dl>`;
+  if(x.st){h+=`<div class="bar" aria-hidden="true"><span>${x.zi-r.red} de zile</span><span>−${r.red}</span></div><dl><div><dt>Cu reducere, ultima zi</dt><dd>${ro(r.finRed)}</dd></div><div><dt>Fără reducere, ultima zi</dt><dd>${ro(r.fin)}</dd></div><div><dt>Depui cererea cel târziu</dt><dd>${ro(r.termen)}</dd></div></dl>`;
    h+='<p>Dă testul și depune cererea din timp: răspunsul poate dura până la 5 zile.</p>'}
   else h+='<p>Alege prima zi de suspendare ca să vezi datele.</p>';
   if(r.plata)h+='<p><strong>Plătește întâi amenzile de circulație.</strong> Fără dovada plății, cererea nu îndeplinește condițiile.</p>'}
@@ -215,22 +224,24 @@ const Q=[
 ];
 const amesteca=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 if(typeof document!=='undefined'){
-const T=document.getElementById('t');let set=[],k=0,ok=0,gres=[];
-const start=(lista)=>{set=amesteca(lista);k=0;ok=0;gres=[];arata(true)};
-const intro=()=>{T.innerHTML='<div class="row"><button class="go" id="s15">Începe testul cu 15 întrebări</button><button class="alt" id="s30">Exersează toate cele 30</button></div>';
- document.getElementById('s15').onclick=()=>start(amesteca(Q).slice(0,15));document.getElementById('s30').onclick=()=>start(Q)};
-function arata(focus){const q=set[k],v=amesteca(q[1]);
- T.innerHTML=`<p class="pr">Întrebarea ${k+1} din ${set.length} · ${ok} corecte</p><p class="q" id="qt" tabindex="-1">${q[0]}</p><div role="group" aria-labelledby="qt">${v.map((x,i)=>`<button class="an" data-i="${i}">${x}</button>`).join('')}</div><div id="fb" aria-live="polite"></div>`;
- T.querySelectorAll('.an').forEach(b=>b.onclick=()=>{const ales=v[+b.dataset.i],bun=ales===q[1][0];if(bun)ok++;else gres.push(q);
+const T=document.getElementById('t'),L=document.getElementById('lane'),H=document.getElementById('hero');let set=[],k=0,ok=0,gres=[],rez=[];
+const lane=n=>{L.innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<rez.length?(rez[i]?'y':'n'):i===k&&set.length?'now':''}"></i>`).join('')};
+const start=l=>{set=amesteca(l);k=0;ok=0;gres=[];rez=[];H.classList.add('run');arata()};
+const test15=()=>start(amesteca(Q).slice(0,15));
+const sus=()=>{if(T.parentNode.getBoundingClientRect().top<0)T.parentNode.scrollIntoView({block:'start',behavior:'auto'})};
+const intro=()=>{lane(15);T.innerHTML='<p class="big">15 întrebări. Treci cu 13.</p><p>Primești explicația și articolul de lege după fiecare răspuns.</p><div class="row"><button class="go" id="s15">Începe testul</button><button class="alt" id="s30">Toate cele 30 de întrebări</button></div><p class="fine" style="margin:14px 0 0">Întrebări scrise de noi, din lege. Nu sunt cele oficiale de la examen.</p>';
+ document.getElementById('s15').onclick=test15;document.getElementById('s30').onclick=()=>start(Q)};
+function arata(){const q=set[k],v=amesteca(q[1]);lane(set.length);
+ T.innerHTML=`<p class="pr"><span>Întrebarea ${k+1} din ${set.length}</span><span>${ok} corecte</span></p><p class="q" id="qt" tabindex="-1">${q[0]}</p><div role="group" aria-labelledby="qt">${v.map((x,i)=>`<button class="an" data-i="${i}">${x}</button>`).join('')}</div><div id="fb" aria-live="polite"></div>`;
+ T.querySelectorAll('.an').forEach(b=>b.onclick=()=>{const bun=v[+b.dataset.i]===q[1][0];if(bun)ok++;else gres.push(q);rez.push(bun);lane(set.length);
   T.querySelectorAll('.an').forEach(c=>{c.disabled=true;if(v[+c.dataset.i]===q[1][0]){c.classList.add('ok');c.textContent='✓ '+c.textContent}else if(c===b){c.classList.add('bad');c.textContent='✗ '+c.textContent}});
-  document.getElementById('fb').innerHTML=`<div class="ex"><strong>${bun?'Corect.':'Greșit.'}</strong> ${q[2]}<br><span class="fine">${q[3]}</span></div><div class="row"><button class="go" id="nx">${k+1<set.length?'Întrebarea următoare':'Vezi rezultatul'}</button></div>`;
-  const n=document.getElementById('nx');n.onclick=()=>{k++;k<set.length?arata(true):final()};n.focus({preventScroll:true});n.scrollIntoView({block:'nearest'})});
- if(focus)document.getElementById('qt').focus({preventScroll:true});
- const y=T.getBoundingClientRect().top;if(y<0)T.scrollIntoView({block:'start'})}
-function final(){const t15=set.length===15;
- T.innerHTML=`<div class="res ${t15?(ok>=13?'da':'nu'):''}"><h3 id="rz" tabindex="-1">${ok} din ${set.length} corecte</h3><p>${t15?(ok>=13?'Ai trece testul: pragul este de 13.':'Nu ajunge încă: ai nevoie de cel puțin 13.'):'Ai parcurs toate întrebările.'}</p>${gres.length?'<p><strong>De recitit:</strong></p><ul>'+gres.map(q=>`<li>${q[0]} <strong>${q[1][0]}</strong><br><span class="fine">${q[3]}</span></li>`).join('')+'</ul>':''}</div><div class="row"><button class="go" id="ag">Alt test cu 15 întrebări</button>${gres.length?'<button class="alt" id="gr">Repetă doar greșelile</button>':''}</div>`;
- document.getElementById('ag').onclick=()=>start(amesteca(Q).slice(0,15));const g=document.getElementById('gr');if(g){const l=gres;g.onclick=()=>start(l)}
- document.getElementById('rz').focus({preventScroll:true});T.scrollIntoView({block:'start'})}
+  document.getElementById('fb').innerHTML=`<p class="ex"><strong>${bun?'Corect.':'Greșit.'}</strong> ${q[2]} <span class="art">${q[3]}.</span></p><button class="go" id="nx">${k+1<set.length?'Întrebarea următoare':'Vezi rezultatul'}</button>`;
+  const n=document.getElementById('nx');n.onclick=()=>{k++;k<set.length?arata():final()};n.focus({preventScroll:true});n.scrollIntoView({block:'nearest'})});
+ document.getElementById('qt').focus({preventScroll:true});sus()}
+function final(){const t15=set.length===15;lane(set.length);
+ T.innerHTML=`<p class="big" id="rz" tabindex="-1" style="outline:0;color:#fff">${ok} din ${set.length} corecte</p><p>${t15?(ok>=13?'Ai trece testul: pragul este de 13.':'Nu ajunge încă: ai nevoie de cel puțin 13.'):'Ai parcurs toate întrebările.'}</p>${gres.length?'<p><strong>De recitit</strong></p><ul class="rec">'+gres.map(q=>`<li>${q[0]} <strong>${q[1][0]}</strong><br><span class="art">${q[3]}</span></li>`).join('')+'</ul>':''}<div class="row">${gres.length?'<button class="go" id="gr">Repetă doar greșelile</button>':''}<button class="${gres.length?'alt':'go'}" id="ag">Alt test cu 15 întrebări</button></div>`;
+ document.getElementById('ag').onclick=test15;const g=document.getElementById('gr');if(g){const l=gres;g.onclick=()=>start(l)}
+ document.getElementById('rz').focus({preventScroll:true});sus()}
 intro();
 }
 
