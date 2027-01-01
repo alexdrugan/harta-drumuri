@@ -93,7 +93,7 @@ dl{margin:0 0 16px}dl div{display:flex;justify-content:space-between;flex-wrap:w
 <div class="fd"><label for="dr">Drum</label><select id="dr"><option value="1">Dus-întors</option><option value="0">Doar dus</option></select></div>
 <div class="fd" id="zb"><label for="zi">Câte zile, cu tot cu drumul</label><input id="zi" type="number" inputmode="numeric" min="1" max="60" value="7"></div>
 <div class="fd"><label for="co">Consum (litri la 100 km)</label><input id="co" type="text" inputmode="decimal" value="7"></div>
-<div class="fd"><label for="ca">Carburant</label><select id="ca"><option value="8.95">Benzină</option><option value="10.17">Motorină</option></select></div>
+<div class="fd"><label for="ca">Carburant</label><select id="ca"><option value="8.95">Benzină</option><option value="10.2">Motorină</option></select></div>
 <div class="fd"><label for="pr">Preț pe litru (lei)</label><input id="pr" type="text" inputmode="decimal" value="8,95"></div>
 <div class="fd"><label for="no">Rovinietă, după normă</label><select id="no"><option value="6">Euro 6 sau 7</option><option value="4">Euro 4 sau 5</option><option value="0">Euro 0–3</option><option value="x">Am deja</option></select></div>
 </div></form></div>
@@ -103,7 +103,7 @@ dl{margin:0 0 16px}dl div{display:flex;justify-content:space-between;flex-wrap:w
 <section class="band" id="tarife"><div class="in"><h2>Tarife pentru autoturisme</h2>
 <p>Pentru mașini de până la 3,5 tone. La Austria și Ungaria sunt prețurile care se aplică de la 1 ianuarie 2027.</p>
 <div id="tb"></div>
-<p class="fine">Rovinieta: tarifele în vigoare din 1 octombrie 2026. Ministerul Transporturilor a propus o creștere de circa 6%, dar la 25 decembrie 2026 ordinul nu era aprobat.</p></div></section>
+<p class="fine">Rovinieta: tarifele care se aplică de la 1 ianuarie 2027. Conform presei, sunt stabilite prin Ordinul nr. 1.369/2026, publicat în Monitorul Oficial nr. 1.076 din 31 decembrie 2026.</p></div></section>
 <section class="band soft"><div class="in"><h2>Cum calculăm</h2>
 <ul class="how">
 <li>Distanța este cea rutieră dintre centrele orașelor, prin punctul de trecere a frontierei afișat. Uneori există o rută mai scurtă prin Serbia, prin Ucraina sau cu feribotul, pe care nu o calculăm.</li>
@@ -113,8 +113,8 @@ dl{margin:0 0 16px}dl div{display:flex;justify-content:space-between;flex-wrap:w
 <li>Pentru Serbia, Croația, Grecia și Italia nu calculăm încă: acolo taxele depind de drumul parcurs.</li>
 </ul></div></section>
 <section class="band src" id="surse"><div class="in"><h2>Surse și limite</h2>
-<p>Tarife verificate pe 30 decembrie 2026:</p><ul>
-<li><a href="https://alba24.ro/cat-costa-rovinieta-in-2027-noile-tarife-propuse-de-ministerul-transporturilor-in-functie-de-norma-de-poluare-ce-se-schimba-1174532.html" target="_blank" rel="noopener">Rovinieta: tarife actuale și propuse (Alba24)</a></li>
+<p>Rovinieta și carburanții: verificate pe 1 ianuarie 2027. Restul: pe 30 decembrie 2026.</p><ul>
+<li><a href="https://obiectiv-online.ro/rovinieta-2027-noile-tarife-1-ianuarie-norma-euro/" target="_blank" rel="noopener">Rovinieta: tarifele din 2027 (Obiectiv)</a></li>
 <li><a href="https://nemzetiutdij.hu/hu/e-matrica-arak" target="_blank" rel="noopener">Ungaria: operatorul oficial</a></li>
 <li><a href="https://www.oeamtc.at/thema/maut-vignette/die-digitale-vignette-in-oesterreich-25765729" target="_blank" rel="noopener">Austria: clubul auto ÖAMTC</a></li>
 <li><a href="https://eznamka.sk/en/evignettes/types-and-prices" target="_blank" rel="noopener">Slovacia: operatorul oficial</a></li>
@@ -123,7 +123,7 @@ dl{margin:0 0 16px}dl div{display:flex;justify-content:space-between;flex-wrap:w
 <li><a href="https://tollpass.bg/en/toll-rates/electronic-vignettes-prices/" target="_blank" rel="noopener">Bulgaria: TollPass</a></li>
 <li><a href="https://autovig.eu/ro/vinieta-moldova/" target="_blank" rel="noopener">Republica Moldova: Autovig</a></li>
 <li><a href="https://dunare.ro/poduri-si-taxe-bulgaria/" target="_blank" rel="noopener">Podurile Giurgiu–Ruse și Calafat–Vidin</a></li>
-<li><a href="https://pretcarburant.ro/blog/pret-benzina-30-12-2026" target="_blank" rel="noopener">Prețul mediu al carburanților, 30 decembrie 2026</a></li>
+<li><a href="https://pretcarburant.ro/blog/pret-benzina-01-01-2027" target="_blank" rel="noopener">Prețul mediu al carburanților, 1 ianuarie 2027</a></li>
 <li><a href="https://www.cursbnr.ro/arhiva-curs-bnr-2026-12-29" target="_blank" rel="noopener">Cursul BNR din 29 decembrie 2026</a></li></ul>
 <p>Distanțe: <a href="https://project-osrm.org/" target="_blank" rel="noopener">OSRM</a>, cu date © contribuitorii <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.</p>
 <p>Calcul orientativ. Verifică tariful pe site-ul oficial înainte să plătești. Ce alegi aici rămâne în browserul tău.</p>
@@ -134,7 +134,7 @@ const DIST={"București":{"Arad":[561,"",0],"Bacău":[309,"",0],"Baia Mare":[586
 const EUR=5.3491,HUF=.01463,CZK=.2179;
 // v: [zile, preț în moneda țării]
 const T={
-RO:{n:'România',d:'Rovinietă',m:'lei',c:1,u:'https://etoll.ro/',v:{6:[[1,22],[10,30],[30,48],[60,76],[365,254]],4:[[1,26],[10,35],[30,55],[60,87],[365,292]],0:[[1,29],[10,39],[30,62],[60,99],[365,330]]}},
+RO:{n:'România',d:'Rovinietă',m:'lei',c:1,u:'https://etoll.ro/',v:{6:[[1,23],[10,31],[30,50],[60,80],[365,269]],4:[[1,27],[10,37],[30,58],[60,92],[365,309]],0:[[1,30],[10,41],[30,65],[60,105],[365,350]]}},
 HU:{n:'Ungaria',m:'Ft',c:HUF,u:'https://ematrica.nemzetiutdij.hu/',v:[[1,5630],[10,6990],[30,11320],[365,62560]]},
 AT:{n:'Austria',m:'€',c:EUR,u:'https://shop.asfinag.at/',v:[[1,9.8],[10,13],[60,32.6],[365,108.9]]},
 SK:{n:'Slovacia',m:'€',c:EUR,u:'https://eznamka.sk/',v:[[1,8.1],[10,10.8],[30,17.1],[365,90]]},
@@ -170,7 +170,7 @@ function draw(){const x={de:$('de').value,la:$('la').value,dus:$('dr').value==='
  const c=calc(x),nume=z=>{const m={};z.forEach(a=>m[a]=(m[a]||0)+1);return Object.entries(m).map(([a,b])=>(b>1?b+' × ':'')+zl(+a)).join(' + ')};
  $('res').innerHTML=`<p class="ru">${x.de} – ${x.la}, ${x.dus?'doar dus':'dus-întors'}</p><p class="tot">${nr(Math.round(c.tot))} lei</p><p>${nr(c.km)} km${c.vama?', prin '+c.vama:''}</p><dl>`+c.r.map(a=>a.c?`<div><dt>${a.c==='RO'?'Rovinietă':'Vinietă '+T[a.c].n}<small>${nume(a.z)}${a.c==='RO'?'':', '+ban(a.p,T[a.c].m)} · <a href="${T[a.c].u}" target="_blank" rel="noopener">site oficial</a></small></dt><dd>${nr(a.lei)} lei</dd></div>`:`<div><dt>${a.t}<small>${a.e?ban(a.e,'€'):nr(a.s,1)+' litri'}</small></dt><dd>${nr(a.lei)} lei</dd></div>`).join('')+'</dl>'}
 $('tb').innerHTML=Object.entries(T).map(([c,t])=>{const f=(n,v)=>`<div class="tr"><h3>${n}</h3><ul>${v.map(([z,p])=>`<li><span>${zl(z)}</span><b>${ban(p,t.m)}</b></li>`).join('')}</ul></div>`;return c==='RO'?f('România, Euro 6 sau 7',t.v[6])+f('România, Euro 4 sau 5',t.v[4])+f('România, Euro 0–3',t.v[0]):f(t.n,t.v)}).join('');
-dest();$('de').addEventListener('change',()=>{dest();draw()});$('ca').addEventListener('change',()=>{$('pr').value=$('ca').value.replace('.',',');draw()});
+dest();$('de').addEventListener('change',()=>{dest();draw()});$('ca').addEventListener('change',()=>{$('pr').value=nr(+$('ca').value,2);draw()});
 for(const i of ['la','dr','no'])$(i).addEventListener('change',draw);for(const i of ['zi','co','pr'])$(i).addEventListener('input',draw);draw()}
 </script>
 </body>
